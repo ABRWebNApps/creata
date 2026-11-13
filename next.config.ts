@@ -20,10 +20,21 @@ const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 const supabaseOrigin = SUPABASE_URL ? new URL(SUPABASE_URL).origin : "";
 const supabaseWs = supabaseOrigin.replace(/^https:/, "wss:");
 
+// React's dev build uses eval() to reconstruct callstacks; it never does in
+// production. 'unsafe-eval' is therefore dev-only, so the shipped CSP stays tight.
+const isDev = process.env.NODE_ENV === "development";
+
+const scriptSrc = [
+  "script-src 'self'",
+  // Next.js ships an inline bootstrap, so 'unsafe-inline' is required here.
+  "'unsafe-inline'",
+  ...(isDev ? ["'unsafe-eval'"] : []),
+  "https://js.paystack.co",
+].join(" ");
+
 const contentSecurityPolicy = [
   "default-src 'self'",
-  // Next.js ships an inline bootstrap, so 'unsafe-inline' is required here.
-  "script-src 'self' 'unsafe-inline' https://js.paystack.co",
+  scriptSrc,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
@@ -69,6 +80,17 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Pin the workspace root to this project.
+  //
+  // Without this, Turbopack walks up the tree, finds the stray
+  // C:\Users\bnf\package-lock.json in the Windows home directory, and decides the
+  // home directory is the workspace root. It then watches and traces AppData,
+  // OneDrive and node_modules on every compile, which is what turns a first page
+  // render into a 40s+ wait. process.cwd() is the project dir: Next chdirs here
+  // before loading this config.
+  turbopack: {
+    root: process.cwd(),
+  },
   // Do not advertise the framework.
   poweredByHeader: false,
   // Never ship source maps to the browser.
