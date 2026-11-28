@@ -4,7 +4,7 @@ import { buildProductTerms, corePhrase } from "@/lib/keywords";
 import { decodeBrief, buildAskQueries, specProductTerms } from "@/lib/query-spec";
 import { NEGATIVE_ADJACENCY, validateQueryUnderstanding, type QueryUnderstanding } from "@/lib/lead-quality";
 
-// ── FALLBACK KEYWORDS — broad category mapping (used when AI is unavailable) ──
+// ── FALLBACK KEYWORDS, broad category mapping (used when AI is unavailable) ──
 const FALLBACK_KEYWORDS: Record<string, string[]> = {
   healthcare: ["healthcare", "medical", "doctor", "nurse", "patient", "clinical", "hospital", "healthcareprofessional"],
   medical: ["medical", "healthcare", "clinical", "pharmaceutical", "diagnosis", "treatment", "medtech", "healthcareprovider"],
@@ -80,7 +80,7 @@ function generateFallbackKeywords(query: string): { niche: string; keywords: str
     "why", "when", "where", "who", "influencer", "creator", "leads", "people", "search",
   ]);
 
-  // Priority 1: best key-match — query contains a niche key (longest match wins)
+  // Priority 1: best key-match, query contains a niche key (longest match wins)
   const keyMatches: { niche: string; keywords: string[]; score: number }[] = [];
   for (const [niche, words] of Object.entries(FALLBACK_KEYWORDS)) {
     if (q.includes(niche)) {
@@ -92,7 +92,7 @@ function generateFallbackKeywords(query: string): { niche: string; keywords: str
     return { niche: keyMatches[0].niche, keywords: keyMatches[0].keywords.slice(0, 4) };
   }
 
-  // Priority 2: value-match — a keyword value appears in the query (longest matching word wins)
+  // Priority 2: value-match, a keyword value appears in the query (longest matching word wins)
   const valueMatches: { niche: string; keywords: string[]; matchedWord: string }[] = [];
   for (const [niche, words] of Object.entries(FALLBACK_KEYWORDS)) {
     for (const w of words) {
@@ -164,7 +164,7 @@ export async function POST(request: NextRequest) {
     let queryUnderstanding: QueryUnderstanding | null = null;
 
     try {
-          // For Tab B (Search by Intent), we need BROADER terms — not just categorical keywords
+          // For Tab B (Search by Intent), we need BROADER terms, not just categorical keywords
           const isIntentMode = searchMode === "painpoints";
           const prompt = isIntentMode
             ? `Write 6-8 SEARCH QUERIES that a person ASKING this question would type, about: "${query}". Target: ${tier}.

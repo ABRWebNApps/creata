@@ -9,15 +9,15 @@ const FAQS = [
   },
   {
     q: "How is this different from a regular scraper?",
-    a: "Scrapers collect profiles. Creata collects intent — the actual words people typed that tell you they need your product. You get the context, not just the contact.",
+    a: "Scrapers collect profiles. Creata collects intent, the actual words people typed that tell you they need your product. You get the context, not just the contact.",
   },
   {
     q: "What happens when I run out of searches?",
-    a: "Your credits roll over month to month — nothing resets. You can top up instantly from $5 inside your account. If you're on a paid plan, your credits refill every billing cycle.",
+    a: "Your credits roll over month to month, nothing resets. You can top up instantly from $5 inside your account. If you're on a paid plan, your credits refill every billing cycle.",
   },
   {
     q: "Does enrichment cost extra?",
-    a: "Email finding and data enrichment is included in Pro and Premium plans. Free and Basic plans get search results only. Top-up credits inherit your current plan's features — no hidden upsells per lead.",
+    a: "Email finding and data enrichment is included in Pro and Premium plans. Free and Basic plans get search results only. Top-up credits inherit your current plan's features, no hidden upsells per lead.",
   },
 ];
 

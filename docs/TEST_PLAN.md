@@ -1,4 +1,4 @@
-CREATA OWNER TEST PLAN — local hardening branch
+CREATA OWNER TEST PLAN, local hardening branch
 
 1. Compare the checked-in schema against the live Supabase schema using [schema snapshot](./schema-snapshot-before-hardening-migrations.md). Apply migration 06 if not already applied, then apply migrations 07 and 08. Do not run a down migration unless the owner explicitly requests rollback.
 2. Set SUPABASE_SERVICE_ROLE_KEY server-side (never NEXT_PUBLIC_SUPABASE_SERVICE_ROLE_KEY). Geo/currency requires no added environment setting: code prefers ingress X-Real-IP, then the leftmost public X-Forwarded-For entry, and falls back to USD if unavailable. SIGNUP_IP_HASH_SALT is optional; without it no IP hash is stored. Verify your host's forwarded-header behavior before production.

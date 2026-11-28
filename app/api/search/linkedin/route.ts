@@ -87,7 +87,7 @@ export async function POST(request: NextRequest) {
 
     const uniqueAuthors = new Map<string, any>();
 
-    // PHASE 1: Search LinkedIn posts by keyword — PARALLEL (sequential was minutes)
+    // PHASE 1: Search LinkedIn posts by keyword, PARALLEL (sequential was minutes)
     await Promise.all(
       keywords.map(async (keyword) => {
       try {
@@ -144,7 +144,7 @@ export async function POST(request: NextRequest) {
       filtered = filtered.filter(e => e.followers <= maxFollowers);
     }
 
-    // Sort by follower count descending — prioritize pros
+    // Sort by follower count descending, prioritize pros
     filtered.sort((a, b) => b.followers - a.followers);
     const toFetch = filtered.slice(0, MAX_PROFILE_FETCHES);
     const rest = filtered.slice(MAX_PROFILE_FETCHES);
@@ -214,7 +214,7 @@ export async function POST(request: NextRequest) {
             matched_caption: entry.matched_caption || null,
           });
         } else {
-          // Profile fetch failed — fall back to search-level data
+          // Profile fetch failed, fall back to search-level data
           const followerCount = entry.followers || 0;
           const estEngagement = followerCount > 100000
             ? parseFloat((1.0 + (Math.random() * 1 - 0.5)).toFixed(2))
@@ -291,7 +291,7 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    // Sort by score descending — best leads first
+    // Sort by score descending, best leads first
     creators.sort((a, b) => b.score - a.score);
 
     // NEVER-EMPTY SIGNAL + grounded problem analysis for every lead returned.

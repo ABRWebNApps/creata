@@ -1,10 +1,10 @@
-/* ── Apify provider — Tier-2 paid enrichment ─────────────────────────────
+/* ── Apify provider, Tier-2 paid enrichment ─────────────────────────────
  * Runs a lead actor configured via APIFY_LEAD_ACTOR and maps its dataset
  * output DEFENSIVELY (any key that looks like an email / firmographic field),
  * so the actor can be swapped without a code change.
  *
  * SAFETY: a provider email is only ACCEPTED when the returned person can be
- * corroborated against the lead we hold — matching full name, or matching
+ * corroborated against the lead we hold, matching full name, or matching
  * known domain. A search-type actor that returns unrelated people is
  * therefore rejected rather than attaching a stranger's email to a lead.
  *
@@ -92,7 +92,7 @@ export async function runApifyLeadActor(input: ApifyInput): Promise<ApifyProvide
     return { email: null, sourceUrl: null, business: null, matched: false, errors: ["apify-not-configured"] };
   }
 
-  // Names + light filters — tolerated/ignored by actors that don't use them.
+  // Names + light filters, tolerated/ignored by actors that don't use them.
   const body: Record<string, unknown> = { maxResults: 5 };
   if (input.fullName) body.personName = input.fullName;
   if (input.firstName) body.firstName = input.firstName;
@@ -148,7 +148,7 @@ export async function runApifyLeadActor(input: ApifyInput): Promise<ApifyProvide
       }
     }
 
-    // No corroborated email — still surface business details for the closest row if any.
+    // No corroborated email, still surface business details for the closest row if any.
     const business = rows.length ? mapBusiness(rows[0]) : null;
     return { email: null, sourceUrl: null, business, matched: false, errors };
   } catch (e: unknown) {
@@ -158,10 +158,10 @@ export async function runApifyLeadActor(input: ApifyInput): Promise<ApifyProvide
   }
 }
 
-/* ── Filter-search actor — SOURCE PROFILES (the "who", discovered by ICP) ──
+/* ── Filter-search actor, SOURCE PROFILES (the "who", discovered by ICP) ──
  * Creata's front door finds the SIGNAL (what someone said). This is the
  * complementary engine that surfaces PROFILES matching a buyer's ICP filters
- * (title / seniority / country / company size) — the people whose own content
+ * (title / seniority / country / company size), the people whose own content
  * Creata then reads for signal + pain. It mirrors the exact filter schema we
  * proved in the 100-lead run, so the input shape is known, not guessed.
  *
@@ -173,7 +173,7 @@ export interface SourceFilters {
   titles?: string[];
   seniority?: string[];
   countries?: string[];
-  /** "1 - 10", "11 - 50" — spaces around the dash. */
+  /** "1 - 10", "11 - 50", spaces around the dash. */
   employeeRanges?: string[];
   maxResults?: number;
 }

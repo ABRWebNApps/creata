@@ -367,8 +367,8 @@ export default function AdminUserDetailPage() {
                     <div className="rounded-2xl border border-gray-100 p-5 bg-gray-50/50">
                       <p className="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-2">Dates</p>
                       <div className="space-y-1.5">
-                        <div className="flex items-center gap-2 text-sm"><Calendar className="w-3.5 h-3.5 text-gray-400" /><span className="text-gray-500">Joined:</span><span className="font-medium">{user.created_at ? new Date(user.created_at).toLocaleDateString() : "—"}</span></div>
-                        <div className="flex items-center gap-2 text-sm"><Clock className="w-3.5 h-3.5 text-gray-400" /><span className="text-gray-500">Last active:</span><span className="font-medium">{user.last_active ? new Date(user.last_active).toLocaleDateString() : "—"}</span></div>
+                        <div className="flex items-center gap-2 text-sm"><Calendar className="w-3.5 h-3.5 text-gray-400" /><span className="text-gray-500">Joined:</span><span className="font-medium">{user.created_at ? new Date(user.created_at).toLocaleDateString() : "-"}</span></div>
+                        <div className="flex items-center gap-2 text-sm"><Clock className="w-3.5 h-3.5 text-gray-400" /><span className="text-gray-500">Last active:</span><span className="font-medium">{user.last_active ? new Date(user.last_active).toLocaleDateString() : "-"}</span></div>
                         <div className="flex items-center gap-2 text-sm"><Search size={14} className="text-gray-400" /><span className="text-gray-500">Searches:</span><span className="font-medium">{user.search_count}</span></div>
                       </div>
                     </div>
@@ -388,7 +388,7 @@ export default function AdminUserDetailPage() {
                           className="w-full px-4 py-2.5 text-sm bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
                         >
                           {PLAN_OPTIONS.map(p => (
-                            <option key={p.id} value={p.id}>{p.label} — {p.credits} credits</option>
+                            <option key={p.id} value={p.id}>{p.label}, {p.credits} credits</option>
                           ))}
                         </select>
                       </div>
@@ -437,7 +437,7 @@ export default function AdminUserDetailPage() {
                           <div key={sub.id} className="bg-white rounded-xl p-4 border border-gray-100">
                             <div className="flex items-center justify-between">
                               <div>
-                                <p className="font-semibold capitalize">{sub.plan} — {sub.currency}</p>
+                                <p className="font-semibold capitalize">{sub.plan}, {sub.currency}</p>
                                 <p className="text-xs text-gray-500">{sub.status} · {sub.paystack_subscription_code ? "Auto-renew" : "Manual"}</p>
                               </div>
                               {sub.next_due_date && (
@@ -498,10 +498,10 @@ export default function AdminUserDetailPage() {
                           ) : (
                             logs.map(log => (
                               <tr key={log.id} className="hover:bg-gray-50 transition-colors">
-                                <td className="px-5 py-4 whitespace-nowrap text-gray-500 text-xs font-mono">{log.timestamp ? new Date(log.timestamp).toLocaleString() : "—"}</td>
+                                <td className="px-5 py-4 whitespace-nowrap text-gray-500 text-xs font-mono">{log.timestamp ? new Date(log.timestamp).toLocaleString() : "-"}</td>
                                 <td className="px-5 py-4"><span className="inline-flex px-2.5 py-0.5 text-xs font-semibold rounded-full bg-gray-100 text-gray-700 capitalize">{log.action.replace(/_/g, " ")}</span></td>
-                                <td className="px-5 py-4 max-w-xs">{log.details ? <pre className="text-xs text-gray-500 bg-gray-50 rounded-lg p-2 overflow-x-auto max-h-24">{JSON.stringify(log.details, null, 2)}</pre> : <span className="text-gray-400">—</span>}</td>
-                                <td className="px-5 py-4 text-xs font-mono text-gray-500">{log.ip || "—"}</td>
+                                <td className="px-5 py-4 max-w-xs">{log.details ? <pre className="text-xs text-gray-500 bg-gray-50 rounded-lg p-2 overflow-x-auto max-h-24">{JSON.stringify(log.details, null, 2)}</pre> : <span className="text-gray-400">-</span>}</td>
+                                <td className="px-5 py-4 text-xs font-mono text-gray-500">{log.ip || "-"}</td>
                               </tr>
                             ))
                           )}

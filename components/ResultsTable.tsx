@@ -94,7 +94,7 @@ export default function ResultsTable({ data }: ResultsTableProps) {
     message: "",
   });
 
-  // Enrichment (plan-gated) — find an email for a lead whose profile had none
+  // Enrichment (plan-gated), find an email for a lead whose profile had none
   const [enrichingHandles, setEnrichingHandles] = useState<Set<string>>(new Set());
   const [enrichedEmails, setEnrichedEmails] = useState<Record<string, string>>({});
   const [upgradeOpen, setUpgradeOpen] = useState(false);
@@ -238,7 +238,7 @@ export default function ResultsTable({ data }: ResultsTableProps) {
   const emailFor = (creator: Lead) => enrichedEmails[creator.handle] || creator.email;
 
   const handleEnrich = async (creator: Lead) => {
-    // Plan entitlement gate — no access opens the upgrade dialogue, enrich never runs
+    // Plan entitlement gate, no access opens the upgrade dialogue, enrich never runs
     if (!subscription?.canEnrich) {
       setUpgradeOpen(true);
       return;
@@ -679,7 +679,7 @@ export default function ResultsTable({ data }: ResultsTableProps) {
                                               </div>
                                             </div>
                                           ) : (
-                                            <span className="text-muted-foreground text-xs">—</span>
+                                            <span className="text-muted-foreground text-xs">-</span>
                                           )}
                                           {creator.matched_url && (
                                             <a
@@ -854,7 +854,7 @@ export default function ResultsTable({ data }: ResultsTableProps) {
                       <span className="truncate">{cat.name}</span>
                       {cat.description && (
                         <span className="text-xs text-muted-foreground ml-2">
-                          — {cat.description}
+                         , {cat.description}
                         </span>
                       )}
                     </button>
@@ -898,7 +898,7 @@ export default function ResultsTable({ data }: ResultsTableProps) {
         </DialogContent>
       </Dialog>
 
-      {/* Upgrade Dialog — shown when a non-entitled plan clicks Enrich */}
+      {/* Upgrade Dialog, shown when a non-entitled plan clicks Enrich */}
       <Dialog open={upgradeOpen} onOpenChange={setUpgradeOpen}>
         <DialogContent className="sm:max-w-sm">
           <DialogHeader>

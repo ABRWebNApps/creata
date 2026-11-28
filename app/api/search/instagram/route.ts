@@ -90,7 +90,7 @@ export async function POST(request: NextRequest) {
     const allCreators: InstagramCreator[] = [];
     const seenHandles = new Set<string>();
 
-    // PHASE 1: Search profiles by keyword — PARALLEL (sequential was minutes)
+    // PHASE 1: Search profiles by keyword, PARALLEL (sequential was minutes)
         await Promise.all(
           keywords.map(async (keyword) => {
           try {
@@ -174,8 +174,8 @@ export async function POST(request: NextRequest) {
             })
           );
 
-    // Sort by score descending — quality leads first
-    // Deep contact recovery — bounded + parallel, so it can NEVER stall the
+    // Sort by score descending, quality leads first
+    // Deep contact recovery, bounded + parallel, so it can NEVER stall the
     // request. The IG search payload often omits bio/external_url, which is
     // why links/emails that DO exist on the profile were missed. We recover
     // the full profile for a small capped set of leads still missing contact:
@@ -200,16 +200,16 @@ export async function POST(request: NextRequest) {
         })
       );
     } catch {
-      // non-fatal — search-level contacts stand
+      // non-fatal, search-level contacts stand
     }
 
     allCreators.sort((a, b) => b.score - a.score);
 
-    // COMMENT MINING — the REAL buying signal. IG profile search returns no
+    // COMMENT MINING, the REAL buying signal. IG profile search returns no
     // posts at all, so: fetch each top lead's recent posts (1 credit), build
     // the newest post's URL, pull its comments (1 credit) and promote an
     // actual DEMAND ("where can I buy…") into matched_comment. The caption
-    // goes to matched_caption (creator talking) — never into matched_comment.
+    // goes to matched_caption (creator talking), never into matched_comment.
     // Bounded + parallel, so it can never stall the request.
     const apiKey = process.env.SCRAPE_CREATORS_API_KEY;
     if (apiKey) {
@@ -236,7 +236,7 @@ export async function POST(request: NextRequest) {
               c.matched_from = "comment";
             }
           } catch {
-            // non-fatal — a missing post/comment never breaks the search
+            // non-fatal, a missing post/comment never breaks the search
           }
         })
       );

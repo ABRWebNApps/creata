@@ -156,7 +156,7 @@ export async function POST(request: NextRequest) {
 
     const allPosts = Array.from(posts.values());
 
-    // ══ TAB A — the POST AUTHOR is the lead (real creators / influencers) ══
+    // ══ TAB A, the POST AUTHOR is the lead (real creators / influencers) ══
     const candidates: Candidate[] = [];
     if (mode === "author") {
       const seen = new Set<string>();
@@ -184,7 +184,7 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // ══ TAB B — the COMMENT AUTHOR is the lead (someone actually asking) ══
+    // ══ TAB B, the COMMENT AUTHOR is the lead (someone actually asking) ══
     if (mode === "commenter") {
       const targets = allPosts
         .filter((v) => isFresh(v.create_time, maxAge) && v.comment_count > 0)

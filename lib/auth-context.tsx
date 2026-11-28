@@ -42,6 +42,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return () => subscription.unsubscribe();
   }, []);
 
+  // Fix list 6b: an account whose email is not confirmed must never hold a
+  // live session. This holds even if "Confirm email" is switched off in the
+  // Supabase dashboard, which would otherwise hand out a session at signUp.
+  useEffect(() => {
+    if (!user || user.email_confirmed_at) return;
+    void (async () => {
+      await supabase.auth.signOut();
+      window.location.href = "/auth/signin?unverified=1";
+    })();
+  }, [user]);
+
   const recordSignupGeo = async (accessToken?: string) => {
     if (!accessToken) return;
     try {
@@ -74,8 +85,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         emailRedirectTo: `${window.location.origin}/auth/callback?redirect_to=%2Fonboarding`,
       },
     });
-    if (!error) await recordSignupGeo(data.session?.access_token);
-    return { error, hasSession: Boolean(data.session) };
+    // Fix list 6b: do not leave a session behind for an unverified account.
+    const verified = Boolean(data.user?.email_confirmed_at);
+    const hasSession = Boolean(data.session) && verified;
+    if (data.session && !verified) await supabase.auth.signOut();
+    if (!error) await recordSignupGeo(verified ? data.session?.access_token : undefined);
+    return { error, hasSession };
   };
 
   const signIn = async (email: string, password: string) => {

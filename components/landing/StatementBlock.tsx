@@ -31,10 +31,10 @@ export default function StatementBlock() {
             We sell you the second somebody said, out loud, that they needed this.
           </p>
           <p className="text-sm sm:text-lg text-white/60 leading-relaxed mb-6 sm:mb-8 max-w-2xl">
-            Most lead tools sort by follower count and hope. Creata surfaces the actual pain behind every post — then tells you exactly how to start the conversation. Intent data plus pain point analysis. That&apos;s the difference between a lead and a customer.
+            Most lead tools sort by follower count and hope. Creata surfaces the actual pain behind every post, then tells you exactly how to start the conversation. Intent data plus pain point analysis. That&apos;s the difference between a lead and a customer.
           </p>
           <p className="text-xs sm:text-sm text-white/40 font-display italic">
-            — Creata, Lead &amp; Customer Acquisition Platform
+           Creata: Lead &amp; Customer Acquisition Platform
           </p>
         </div>
       </div>

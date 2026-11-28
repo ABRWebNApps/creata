@@ -26,7 +26,7 @@ export async function logActivity(
       body: JSON.stringify({ action, details }),
     });
   } catch {
-    // silent — logging should never break the app
+    // silent, logging should never break the app
   }
 }
 

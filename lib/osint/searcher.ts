@@ -1,4 +1,4 @@
-/* ── Search Engine Scraper — Free engines first, Firecrawl fallback ── */
+/* ── Search Engine Scraper, Free engines first, Firecrawl fallback ── */
 /* 1. DuckDuckGo + Bing scrape the search results directly (0 credits)   */
 /* 2. Firecrawl search (1 credit) only when free engines return nothing  */
 /* 3. Firecrawl scrape for full page content when direct fetch is blocked */
@@ -15,7 +15,7 @@ const FREE_ENGINE_TIMEOUT = 6_000;
 /* ── Retrying POST to Firecrawl ─────────────────────────────────────────
  * 429 (rate limit) and transient 5xx are retried with exponential backoff
  * (1s, 2s) so a burst of parallel queries does not silently degrade to
- * "no results" — which is what pushed the engine onto generic fallbacks.
+ * "no results", which is what pushed the engine onto generic fallbacks.
  * ──────────────────────────────────────────────────────────────────── */
 async function firecrawlPost(url: string, body: Record<string, unknown>): Promise<Response | null> {
   const apiKey = getFirecrawlApiKey();
@@ -174,7 +174,7 @@ async function bingSearch(query: string): Promise<SearchResult[]> {
   }
 }
 
-/* ── Firecrawl search — 1 credit. Used when free engines return nothing ── */
+/* ── Firecrawl search, 1 credit. Used when free engines return nothing ── */
 
 async function firecrawlSearch(query: string): Promise<SearchResult[]> {
   const res = await firecrawlPost(FIRECRAWL_SEARCH_URL, { query, limit: 10 });
@@ -197,7 +197,7 @@ async function firecrawlSearch(query: string): Promise<SearchResult[]> {
 }
 
 /**
- * Firecrawl scrape — 1 credit. Fetches full page content as markdown.
+ * Firecrawl scrape, 1 credit. Fetches full page content as markdown.
  * This is the RELIABLE way to get page content (unlike direct fetch
  * which gets blocked on Vercel IPs).
  */
@@ -222,7 +222,7 @@ export function buildEmailSearchQueries(name: string, handle: string): string[] 
   const h = handle.replace(/^@/, "").trim();
   const queries: string[] = [];
 
-  // Core name search — Firecrawl handles this well
+  // Core name search, Firecrawl handles this well
   queries.push(n);
 
   // Email-specific searches (these often find contact pages)
@@ -236,14 +236,14 @@ export function buildEmailSearchQueries(name: string, handle: string): string[] 
     queries.push(`"${h}" email`);
   }
 
-  // Common email pattern searches — finds inboxes, directories, contact pages
+  // Common email pattern searches, finds inboxes, directories, contact pages
   queries.push(`"${n}" "gmail.com" OR "outlook.com"`);
   queries.push(`"${n}" mail`);
 
   // LinkedIn profile search (often has email in contact info)
   queries.push(`site:linkedin.com/in "${n}"`);
 
-  // Business/corporate pages — these often list email
+  // Business/corporate pages, these often list email
   queries.push(`"${n}" "contact us" OR "email"`);
 
   return queries;
@@ -267,12 +267,12 @@ export async function searchEngine(
   if (bing.status === "fulfilled") results = results.concat(bing.value);
   results = dedupeResults(results).slice(0, 10);
 
-  // Free engines won — no credit spent
+  // Free engines won, no credit spent
   if (results.length > 0) {
     return { results, rawHtml: rawFromResults(results) };
   }
 
-  // Firecrawl fallback (1 credit) — reliable when free engines are blocked
+  // Firecrawl fallback (1 credit), reliable when free engines are blocked
   const fc = await firecrawlSearch(query);
   const fcResults = dedupeResults(fc).slice(0, 10);
   return { results: fcResults, rawHtml: rawFromResults(fcResults) };

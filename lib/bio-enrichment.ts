@@ -5,7 +5,7 @@
 type StructuredBio = {
   /** Who this person is (role/title/identity) */
   role: string | null;
-  /** What they do — activities, services, primary focus */
+  /** What they do, activities, services, primary focus */
   focus: string | null;
   /** Their niche or industry */
   niche: string | null;

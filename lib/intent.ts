@@ -1,4 +1,4 @@
-/* ── Intent / demand detection — the heart of the SIGNAL ─────────────────
+/* ── Intent / demand detection, the heart of the SIGNAL ─────────────────
  * Creata's core is not "who matched a keyword" but "who, out loud, ASKED for
  * what you sell." The hard part is separating the two kinds of text:
  *
@@ -12,7 +12,7 @@
  * term AND no SELLING marker. It also returns the EXACT sentence.
  * ---------------------------------------------------------------------- */
 
-/** ASKING markers — a person asking for the thing (not offering it). */
+/** ASKING markers, a person asking for the thing (not offering it). */
 const DEMAND_MARKERS: RegExp[] = [
   /\bhow\s+(do|can|should|would|might)\s+(i|we|you)\b/i,
   /\bwhere\s+(can|do|should)\s+(i|we|you)\b/i,
@@ -35,7 +35,7 @@ const DEMAND_MARKERS: RegExp[] = [
   /\bneed\s+(advice|help|recommendations?|suggestions?)\b/i,
 ];
 
-/** SELLING markers — someone offering/teaching/promoting, i.e. NOT a buyer. */
+/** SELLING markers, someone offering/teaching/promoting, i.e. NOT a buyer. */
 const SOLUTION_MARKERS: RegExp[] = [
   /\bhere('s| is| are)\b/i,
   /\b\d+\s+(ways|tips|steps|reasons|things|moves|exercises|hacks|secrets|rules|mistakes|foods|drinks|days|minutes|seconds|signs)\b/i,

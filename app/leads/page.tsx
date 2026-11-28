@@ -469,7 +469,7 @@ export default function MyLeadsPage() {
                                 Source ↗
                               </a>
                             ) : (
-                              <span className="text-muted-foreground text-xs">—</span>
+                              <span className="text-muted-foreground text-xs">-</span>
                             )}
                           </td>
 <td className="px-6 py-4">

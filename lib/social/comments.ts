@@ -1,6 +1,6 @@
-/* ── Post-comment mining — the REAL buying signal ────────────────────────
+/* ── Post-comment mining, the REAL buying signal ────────────────────────
  * A caption is the creator talking. The DEMAND ("where can I buy this?",
- * "anyone know a good X?") usually lives in the COMMENTS — real people,
+ * "anyone know a good X?") usually lives in the COMMENTS, real people,
  * asking out loud. This module pulls comments for a post and returns the
  * one that is an actual demand, so matched_comment can be that exact line.
  *

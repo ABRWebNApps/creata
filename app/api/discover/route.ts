@@ -3,6 +3,7 @@ import { supabaseAdmin } from "@/lib/supabase";
 import { filterRelevantLeads } from "@/lib/lead-quality";
 import { buildProductTerms } from "@/lib/keywords";
 import { isExcludedProfile } from "@/lib/demand";
+import { isVerified, UNVERIFIED_RESPONSE } from "@/lib/require-verified";
 
 export async function POST(request: NextRequest) {
   try {
@@ -17,6 +18,8 @@ export async function POST(request: NextRequest) {
 
     const token = request.headers.get("authorization")?.replace(/^Bearer\s+/i, "") ?? "";
     const { data: { user } } = token ? await supabaseAdmin.auth.getUser(token) : { data: { user: null } };
+    // Fix list 6b: a signed-in but unverified caller must not spend credits.
+    if (user && !isVerified(user)) return NextResponse.json(UNVERIFIED_RESPONSE, { status: 403 });
     const { data: profile } = user ? await supabaseAdmin.from("onboarding_profiles").select("role,business_type,industry,offer,ideal_customer,target_regions,main_goal").eq("user_id", user.id).maybeSingle() : { data: null };
     const businessContext = profile ? { role: profile.role, business_type: profile.business_type, industry: profile.industry, offer: profile.offer, ideal_customer: profile.ideal_customer, target_regions: profile.target_regions, goal: profile.main_goal } : null;
 
@@ -49,14 +52,14 @@ export async function POST(request: NextRequest) {
           return NextResponse.json({
             success: true, total_found: 0, platform, keywords: fallbackKeywords,
             niche: query, quality_gate: { input_count: 0, accepted_count: 0, requested_count: 0, fail_closed: false,
-              message: "Keyword generation timed out — try again or use a broader query." },
+              message: "Keyword generation timed out, try again or use a broader query." },
           });
         }
 
         const keywordData = await keywordResponse.json();
     console.log("✅ Keywords generated:", keywordData.keywords);
 
-    // STEP 2: Search platform with keywords — PASS tier for location filtering
+    // STEP 2: Search platform with keywords, PASS tier for location filtering
     const searchEndpoint =
           platform === "tiktok" ? "/api/search/tiktok" :
           platform === "instagram" ? "/api/search/instagram" :
@@ -124,7 +127,7 @@ export async function POST(request: NextRequest) {
     );
 
     // SAFETY NET: if quality filter rejects everything but raw results exist, return them leniently
-        // Never return 0 leads when the search actually found profiles — credits burn on every query
+        // Never return 0 leads when the search actually found profiles, credits burn on every query
         const finalCreators = relevantCreators.length > 0
           ? relevantCreators
           : creatorList.length > 0
@@ -153,7 +156,7 @@ export async function POST(request: NextRequest) {
             message: creatorList.length === 0
               ? "Scanning social platforms for leads matching your query. Results will appear as they meet relevance criteria."
               : relevantCreators.length === 0 && creatorList.length > 0
-                ? `Returned ${Math.min(creatorList.length, requestedCount)} leads matching your search. Used broad match — quality filter had no clear signal.`
+                ? `Returned ${Math.min(creatorList.length, requestedCount)} leads matching your search. Used broad match, quality filter had no clear signal.`
                 : `Returned ${cappedCreators?.length ?? 0} leads matching your search.`,
           },
         };

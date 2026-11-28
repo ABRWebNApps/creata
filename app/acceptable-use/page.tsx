@@ -16,7 +16,7 @@ export default function AcceptableUsePage() {
       <p>
         {COMPANY_NAME} surfaces publicly available information about people so that
         businesses can find genuine commercial opportunities. That is a legitimate and
-        lawful use — but only when it is done responsibly. This policy sets out what is
+        lawful use, but only when it is done responsibly. This policy sets out what is
         acceptable. It forms part of our{" "}
         <Link className="underline" href="/terms">Terms and Conditions</Link>, and breaching
         it can result in immediate suspension.

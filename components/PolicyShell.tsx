@@ -46,7 +46,7 @@ export default function PolicyShell({
           <Link href="/data-requests">Your Data Rights</Link>
         </nav>
         <p className="mt-4 text-slate-500">
-          {COMPANY_NAME} — {" "}
+          {COMPANY_NAME}, {" "}
           <Link className="underline" href="/">
             creata.tech
           </Link>

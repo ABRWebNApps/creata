@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth-context";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -15,6 +15,14 @@ export default function SignInClientPage() {
   const [loading, setLoading] = useState(false);
   const { signIn } = useAuth();
   const router = useRouter();
+  // Fix list 6b: /auth/signin?unverified=1 is where the unverified-session gate sends people.
+  const [notice, setNotice] = useState("");
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("unverified")) {
+      setNotice("That account's email has not been confirmed yet. Open the confirmation link we emailed you, or sign up again to get a fresh one.");
+    }
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -38,7 +46,7 @@ export default function SignInClientPage() {
       }
       // Fail-closed: only redirect to /onboarding when we positively know the
       // profile is incomplete. On any error (503, network, missing table) go to
-      // "/" — never push a user into onboarding because a server call failed.
+      // "/", never push a user into onboarding because a server call failed.
       if (!session) { router.replace("/"); return; }
       try {
         const response = await fetch("/api/account/onboarding", {
@@ -72,6 +80,14 @@ export default function SignInClientPage() {
         {/* Form */}
         <div className="bg-white shadow-sm rounded-2xl p-8 border border-gray-100">
           <form onSubmit={handleSubmit} className="space-y-6">
+            {notice && (
+              <div className="bg-amber-50 border border-amber-200 rounded-lg p-4">
+                <p className="text-amber-800 text-sm">
+                  {notice}
+                </p>
+              </div>
+            )}
+
             {error && (
               <div className="bg-red-50 border border-red-200 rounded-lg p-4">
                 <p className="text-red-700 text-sm">

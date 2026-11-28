@@ -9,7 +9,7 @@ const slides = [
     id: "leads",
     label: "Find Leads",
     title: "Stop hunting. Start converting.",
-    subtitle: "Every lead is pre-qualified by AI — not by guesswork.",
+    subtitle: "Every lead is pre-qualified by AI, not by guesswork.",
     points: [
       "Real-time search across 5 major platforms",
       "AI ranks leads by buying intent & fit score",
@@ -29,7 +29,7 @@ const slides = [
     points: [
       "AI analyzes bios for pain points and intent signals",
       "Get ready-to-use outreach angles for each lead",
-      "Severity scoring — prioritize high-intent prospects",
+      "Severity scoring, prioritize high-intent prospects",
     ],
     stat: "3x",
     statLabel: "higher reply rates with pain-point targeting",
@@ -70,7 +70,7 @@ export default function CurtainSection() {
           Three steps. One pipeline.
         </h2>
         <p className="text-muted-foreground text-lg max-w-lg mx-auto">
-          From raw social media to closed deal — here's how the best GTM teams use Creata.
+          From raw social media to closed deal, here's how the best GTM teams use Creata.
         </p>
       </div>
 
@@ -104,7 +104,7 @@ export default function CurtainSection() {
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             className="grid md:grid-cols-2 gap-8 items-center"
           >
-            {/* Left — Visual Card */}
+            {/* Left, Visual Card */}
             <div className="order-2 md:order-1">
               <div
                 className={`rounded-2xl bg-gradient-to-br ${current.gradient} p-6 sm:p-10 text-white shadow-xl`}
@@ -129,7 +129,7 @@ export default function CurtainSection() {
               </div>
             </div>
 
-            {/* Right — Description */}
+            {/* Right, Description */}
             <div className="order-1 md:order-2">
               <div className="bg-white rounded-2xl border border-gray-100 p-6 sm:p-8 shadow-sm">
                 <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
@@ -145,7 +145,7 @@ export default function CurtainSection() {
                     {current.id === "leads" &&
                       "Use specific niches like 'fintech founders in Lagos' instead of broad keywords for higher-quality matches."}
                     {current.id === "analyze" &&
-                      "Focus on leads with HIGH severity pain points — they're actively looking for solutions and convert fastest."}
+                      "Focus on leads with HIGH severity pain points, they're actively looking for solutions and convert fastest."}
                     {current.id === "convert" &&
                       "Create category folders for each campaign stage (e.g. 'To Contact', 'Following Up', 'Closed Won') to track progress visually."}
                   </p>

@@ -42,7 +42,7 @@ export default function ForgotPasswordPage() {
           </div>
           <CardTitle className="text-2xl">Forgot password?</CardTitle>
           <CardDescription>
-            No worries — we&apos;ll send you a reset link
+            No worries, we&apos;ll send you a reset link
           </CardDescription>
         </CardHeader>
         <CardContent>

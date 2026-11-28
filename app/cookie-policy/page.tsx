@@ -34,21 +34,21 @@ export default function CookiePolicyPage() {
       <PolicyList
         items={[
           <>
-            <strong>Strictly necessary</strong> — authentication and session storage, plus
+            <strong>Strictly necessary</strong>, authentication and session storage, plus
             the record of your cookie choice itself. The service cannot function without
             these, so they are set on the basis of our contract with you and do not
             require consent.
           </>,
           <>
-            <strong>Preferences</strong> — remember choices such as your selected country
+            <strong>Preferences</strong>, remember choices such as your selected country
             and currency so you do not have to set them again. Off until you choose them.
           </>,
           <>
-            <strong>Analytics</strong> — would let us measure how the service is used so we
+            <strong>Analytics</strong>, would let us measure how the service is used so we
             can improve it. Off until you choose them.
           </>,
           <>
-            <strong>Advertising and session replay</strong> — we do not use advertising
+            <strong>Advertising and session replay</strong>, we do not use advertising
             cookies, cross-site tracking, session replay, or keystroke recording. We do not
             run these even if you press "Accept all".
           </>,

@@ -9,7 +9,7 @@ const PLATFORMS: Record<string, { label: string; description: string; keyword: s
     label: "TikTok",
     keyword: "find leads on TikTok",
     description:
-      "Find leads and buyers on TikTok who are actively asking for what you sell. Creata searches TikTok comments, captions, and video descriptions for buying intent signals — not just follower counts.",
+      "Find leads and buyers on TikTok who are actively asking for what you sell. Creata searches TikTok comments, captions, and video descriptions for buying intent signals, not just follower counts.",
     longDesc:
       "TikTok is the fastest-growing platform for B2B and B2C discovery, but finding real leads in the comment section is impossible to do manually. Creata searches TikTok by intent: type what your buyer would say (like 'need a better invoicing tool') and we return the actual people who posted that comment, their profile details, engagement metrics, and pain point analysis so you know exactly what to say first.",
   },
@@ -17,17 +17,17 @@ const PLATFORMS: Record<string, { label: string; description: string; keyword: s
     label: "Instagram",
     keyword: "find leads on Instagram",
     description:
-      "Find leads and buyers on Instagram who are signaling they need your product. Creata searches Instagram posts, comments, and captions for buying intent — real people, not just profile lists.",
+      "Find leads and buyers on Instagram who are signaling they need your product. Creata searches Instagram posts, comments, and captions for buying intent, real people, not just profile lists.",
     longDesc:
-      "Instagram is where your customers hang out, but digging through comments and DMs for leads takes hours. Creata searches Instagram by what people are actually saying in their posts and comments — complaints, questions, requests for recommendations. Every result comes with the trigger text, profile data, engagement rate, and pain point analysis that tells your sales team the opening line.",
+      "Instagram is where your customers hang out, but digging through comments and DMs for leads takes hours. Creata searches Instagram by what people are actually saying in their posts and comments, complaints, questions, requests for recommendations. Every result comes with the trigger text, profile data, engagement rate, and pain point analysis that tells your sales team the opening line.",
   },
   x: {
     label: "X",
     keyword: "find leads on X",
     description:
-      "Find leads and buyers on X (Twitter) who are actively looking for solutions. Creata searches X posts and threads for buying intent signals — real conversations, not bot accounts.",
+      "Find leads and buyers on X (Twitter) who are actively looking for solutions. Creata searches X posts and threads for buying intent signals, real conversations, not bot accounts.",
     longDesc:
-      "X is where buyers ask 'does anyone know a tool for...' in real time. Creata surfaces those exact posts — the question, the thread context, and the author's profile. Every lead includes the trigger tweet, bio data, engagement metrics, and AI-powered pain point analysis so you can start the conversation with something relevant, not a cold pitch.",
+      "X is where buyers ask 'does anyone know a tool for...' in real time. Creata surfaces those exact posts, the question, the thread context, and the author's profile. Every lead includes the trigger tweet, bio data, engagement metrics, and AI-powered pain point analysis so you can start the conversation with something relevant, not a cold pitch.",
   },
   linkedin: {
     label: "LinkedIn",
@@ -35,7 +35,7 @@ const PLATFORMS: Record<string, { label: string; description: string; keyword: s
     description:
       "Find B2B leads and decision-makers on LinkedIn who are signaling buying intent. Creata searches LinkedIn posts and comments for pain points and purchase triggers.",
     longDesc:
-      "LinkedIn is the #1 B2B lead source, but the signal-to-noise ratio is brutal. Creata cuts through by searching LinkedIn posts and comments for actual buying intent — someone asking for a CRM recommendation, complaining about manual reporting, or looking for an automation tool. Each lead comes with the trigger post, profile details, company info, and pain point analysis with a suggested opening message.",
+      "LinkedIn is the #1 B2B lead source, but the signal-to-noise ratio is brutal. Creata cuts through by searching LinkedIn posts and comments for actual buying intent, someone asking for a CRM recommendation, complaining about manual reporting, or looking for an automation tool. Each lead comes with the trigger post, profile details, company info, and pain point analysis with a suggested opening message.",
   },
   facebook: {
     label: "Facebook",
@@ -43,7 +43,7 @@ const PLATFORMS: Record<string, { label: string; description: string; keyword: s
     description:
       "Find leads and buyers in Facebook groups and public posts who are actively looking for what you sell. Creata searches Facebook for buying intent signals.",
     longDesc:
-      "Facebook groups are where niche conversations happen — real people asking for real recommendations. Creata searches Facebook public posts and group discussions for buying intent. Whether someone is asking for 'a simple CRM for solo founders' or 'recommendations for email automation,' Creata surfaces the lead, their profile, engagement data, and pain point analysis so you can reach out with context.",
+      "Facebook groups are where niche conversations happen, real people asking for real recommendations. Creata searches Facebook public posts and group discussions for buying intent. Whether someone is asking for 'a simple CRM for solo founders' or 'recommendations for email automation,' Creata surfaces the lead, their profile, engagement data, and pain point analysis so you can reach out with context.",
   },
 };
 
@@ -63,14 +63,14 @@ export async function generateMetadata({
   const { slug: platform } = await params;
   const p = PLATFORMS[platform];
   if (!p) {
-    return { title: "Platform not found — Creata" };
+    return { title: "Platform not found, Creata" };
   }
   return {
-    title: `${p.label} Lead Generation — Find Buyers on ${p.label} | Creata`,
+    title: `${p.label} Lead Generation, Find Buyers on ${p.label} | Creata`,
     description: p.description,
     alternates: { canonical: `/leads/platform/${platform}` },
     openGraph: {
-      title: `Find leads on ${p.label} — Creata Lead & Customer Acquisition Platform`,
+      title: `Find leads on ${p.label}, Creata Lead & Customer Acquisition Platform`,
       description: p.description,
       url: `https://creata.tech/leads/platform/${platform}`,
     },
@@ -152,13 +152,13 @@ export default async function PlatformLeadsPage({
           <div className="p-6 rounded-2xl bg-white border border-black/[0.04] hover:border-blue-100 hover:shadow-sm transition-all">
             <h2 className="text-base font-semibold mb-2 text-foreground">Search by intent, not keywords</h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Describe the problem your customer has — Creata finds the exact post, comment, or caption where someone on {p.label} is asking for what you sell.
+              Describe the problem your customer has, Creata finds the exact post, comment, or caption where someone on {p.label} is asking for what you sell.
             </p>
           </div>
           <div className="p-6 rounded-2xl bg-white border border-black/[0.04] hover:border-blue-100 hover:shadow-sm transition-all">
             <h2 className="text-base font-semibold mb-2 text-foreground">See the trigger</h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Every lead comes with the exact text that gives them away — the comment, caption, or question that signals they need your product right now.
+              Every lead comes with the exact text that gives them away, the comment, caption, or question that signals they need your product right now.
             </p>
           </div>
           <div className="p-6 rounded-2xl bg-white border border-black/[0.04] hover:border-blue-100 hover:shadow-sm transition-all">
@@ -170,7 +170,7 @@ export default async function PlatformLeadsPage({
           <div className="p-6 rounded-2xl bg-white border border-black/[0.04] hover:border-blue-100 hover:shadow-sm transition-all">
             <h2 className="text-base font-semibold mb-2 text-foreground">Enrich &amp; organize</h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              One click pulls email, bio links, and cross-platform handles. Save leads, categorize them, track outreach — all in one place.
+              One click pulls email, bio links, and cross-platform handles. Save leads, categorize them, track outreach, all in one place.
             </p>
           </div>
         </div>

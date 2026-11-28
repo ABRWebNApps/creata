@@ -183,7 +183,7 @@ export default function SignUpClientPage() {
               </div>
             </div>
 
-            {/* Consent — NDPA requires an affirmative, documented choice */}
+            {/* Consent, NDPA requires an affirmative, documented choice */}
             <div className="space-y-3 rounded-xl border border-gray-200 bg-gray-50 p-4">
               <label className="flex items-start gap-3 cursor-pointer">
                 <input
@@ -227,7 +227,7 @@ export default function SignUpClientPage() {
             </button>
             <p className="-mt-3 text-center text-xs text-gray-500">
               You can withdraw marketing consent or change your cookie choices at any time,
-              and request a copy or deletion of your data — see our{" "}
+              and request a copy or deletion of your data, see our{" "}
               <Link href="/data-requests" className="font-medium text-blue-700 underline underline-offset-2">data rights</Link>{" "}
               page.
             </p>

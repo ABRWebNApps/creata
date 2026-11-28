@@ -1,4 +1,4 @@
-/* ── OSINT Engine — Fast parallel pipeline ── */
+/* ── OSINT Engine, Fast parallel pipeline ── */
 /* 1. Search snippets + own-profile crawl (parallel, fast)         */
 /* 2. Only scrape pages that SIGNAL emails (have @ in snippet)     */
 /* 3. Phone max 3. Generated fallback included. Speed target <30s  */
@@ -65,7 +65,7 @@ export async function enrichLead(opts: EnrichOptions): Promise<EnrichResult> {
     const bioWebsite = extractWebsiteFromBio(opts.leadBio);
     if (bioWebsite) result.aliases.push({ platform: "website", profile_url: bioWebsite });
 
-    // ── Step 2: Build identity queries (name/handle — same-person search) ──
+    // ── Step 2: Build identity queries (name/handle, same-person search) ──
     const identityQueries = [
       searchName,
       `${searchName} email OR contact`,
@@ -75,7 +75,7 @@ export async function enrichLead(opts: EnrichOptions): Promise<EnrichResult> {
       identityQueries.push(`${cleanHandle} email`);
     }
 
-    // ── Step 3: Build niche queries (keyword-augmented — industry-adjacent discovery) ──
+    // ── Step 3: Build niche queries (keyword-augmented, industry-adjacent discovery) ──
     const nicheQueries: string[] = [];
     // Phase A: name/handle + keyword (still scoped to this lead)
     for (const kw of keywords) {
@@ -86,7 +86,7 @@ export async function enrichLead(opts: EnrichOptions): Promise<EnrichResult> {
         }
       }
     }
-    // Phase B: keyword-only (industry-adjacent fallback — surfaces other niche-relevant leads)
+    // Phase B: keyword-only (industry-adjacent fallback, surfaces other niche-relevant leads)
     // Only added if we have at least 1 keyword and identity-only queries are few
     const nicheFallbackQueries: string[] = [];
     for (const kw of keywords) {
@@ -97,7 +97,7 @@ export async function enrichLead(opts: EnrichOptions): Promise<EnrichResult> {
     }
 
     // Merge: identity first, niche second (niche fallback fires only if identity results are thin)
-    // Cap the fan-out — firing 20+ queries at once trips Firecrawl's rate limit
+    // Cap the fan-out, firing 20+ queries at once trips Firecrawl's rate limit
     // (429s), which previously produced empty results and generic-email fallback.
     const MAX_QUERIES = 8;
     const allQueries = [...identityQueries, ...nicheQueries, ...nicheFallbackQueries].slice(0, MAX_QUERIES);
@@ -119,7 +119,7 @@ export async function enrichLead(opts: EnrichOptions): Promise<EnrichResult> {
     // Collect all search results, detect snippets containing @ (email signals)
     const allResults: Array<{ url: string; title: string; snippet: string; isNiche: boolean }> = [];
     const emailSignalPages: string[] = [];
-    // Identity results only — used for cross-platform alias detection
+    // Identity results only, used for cross-platform alias detection
     const identityResults: Array<{ url: string; title: string; snippet: string }> = [];
 
     for (const sr of searchResponses) {
@@ -154,12 +154,12 @@ export async function enrichLead(opts: EnrichOptions): Promise<EnrichResult> {
       const keyPresent = !!process.env.FIRECRAWL_API_KEY;
       result.errors.push(
         failedQueries > 0
-          ? `All ${allQueries.length} search queries failed (${failedQueries} threw) — free engines + Firecrawl unreachable`
-          : `Search returned 0 results across ${allQueries.length} queries (${keyPresent ? "Firecrawl key set" : "Firecrawl key MISSING"}) — try enriching a lead with a more distinctive handle/name`
+          ? `All ${allQueries.length} search queries failed (${failedQueries} threw), free engines + Firecrawl unreachable`
+          : `Search returned 0 results across ${allQueries.length} queries (${keyPresent ? "Firecrawl key set" : "Firecrawl key MISSING"}), try enriching a lead with a more distinctive handle/name`
       );
     }
 
-    // Detect cross-platform aliases (identity-only — never from niche queries)
+    // Detect cross-platform aliases (identity-only, never from niche queries)
     for (const r of identityResults) {
       const alias = detectPlatformAlias(r.url, r.title, opts, searchName);
       if (alias && !result.aliases.some((a) => a.profile_url === alias.profile_url)) {
@@ -213,7 +213,7 @@ export async function enrichLead(opts: EnrichOptions): Promise<EnrichResult> {
       }
     }
 
-    // ── Step 5: Absolute last resort — direct Firecrawl scrape on URLs not yet crawled
+    // ── Step 5: Absolute last resort, direct Firecrawl scrape on URLs not yet crawled
     if (result.emails.length === 0 && allResults.length > 0) {
       const uncrawledUrls = allResults
         .map((r) => r.url)
@@ -237,7 +237,7 @@ export async function enrichLead(opts: EnrichOptions): Promise<EnrichResult> {
     result.phones = result.phones.slice(0, 3);
 
     // ── Step 7: Generate fallback (only if NO real emails found) ──
-    // Cap at 3 — these are pattern GUESSES (firstname.lastname@gmail.com),
+    // Cap at 3, these are pattern GUESSES (firstname.lastname@gmail.com),
     // not found data. 8 fabricated addresses pollute the result set.
     if (result.emails.length === 0 && (firstName || lastName)) {
       const guessed = generateProbableEmails(firstName, lastName, cleanHandle, opts.leadNickname).slice(0, 3);
@@ -247,7 +247,7 @@ export async function enrichLead(opts: EnrichOptions): Promise<EnrichResult> {
         }
       }
       if (guessed.length > 0) {
-        result.errors.push(`No real emails found — ${guessed.length} pattern-guess email(s) generated from name parts (50% confidence, likely invalid)`);
+        result.errors.push(`No real emails found, ${guessed.length} pattern-guess email(s) generated from name parts (50% confidence, likely invalid)`);
       }
     }
 

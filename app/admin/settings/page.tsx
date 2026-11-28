@@ -158,7 +158,7 @@ export default function AdminSettingsPage() {
                   ].map(t => (
                     <div key={t.table} className="flex items-center gap-3 px-4 py-2.5 bg-gray-50 rounded-xl">
                       <code className="text-xs font-mono text-blue-600">{t.table}</code>
-                      <span className="text-gray-500">— {t.desc}</span>
+                      <span className="text-gray-500">- {t.desc}</span>
                     </div>
                   ))}
                 </div>

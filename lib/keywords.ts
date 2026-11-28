@@ -1,4 +1,4 @@
-/* ── Keyword building + signal filling — one place, used by every route ──
+/* ── Keyword building + signal filling, one place, used by every route ──
  * Two jobs:
  *   1. Turn whatever the user typed into CORE PRODUCT TERMS (the nouns a
  *      buyer would actually say), so demand detection matches real comments
@@ -57,7 +57,7 @@ export function buildProductTerms(inputs: (string | null | undefined)[], tier?: 
   return Array.from(new Set(terms.filter((t) => t.length > 2)));
 }
 
-/** The single best core phrase — for display / niche. */
+/** The single best core phrase, for display / niche. */
 export function corePhrase(inputs: (string | null | undefined)[], tier?: string | null): string {
   const t = buildProductTerms(inputs, tier);
   return t.find((x) => x.includes(" ")) || t[0] || "";
@@ -93,7 +93,7 @@ const NOUN_FORMS: ((c: string) => string)[] = [
 
 /**
  * DEMAND-question keywords for Tab B. Every keyword is a question or an
- * explicit ask, so the platform returns people ASKING — not people selling
+ * explicit ask, so the platform returns people ASKING, not people selling
  * a tip/guide. Includes the user's raw query when it is already a question.
  */
 export function demandQuestionKeywords(query: string, tier?: string | null): string[] {

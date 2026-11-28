@@ -1,11 +1,11 @@
-/* ── Demand gates — one place, every route ────────────────────────────────
+/* ── Demand gates, one place, every route ────────────────────────────────
  * isDemand() already lives in lib/intent.ts. These are the other three gates
  * that decide whether a piece of text is a real buyer.
  * ---------------------------------------------------------------------- */
 
 import { isDemand } from "@/lib/intent";
 
-/** Trade / seller language — the "no wholesalers, retailers, businesses" rule. */
+/** Trade / seller language, the "no wholesalers, retailers, businesses" rule. */
 const SELLER_MARKERS: RegExp[] = [
   /\b(wholesale|wholesaler|supplier|distributor|reseller|dealer|importer|manufacturer|vendor|retailer)\b/i,
   /\b(moq|minimum order|bulk order|bulk supply|trade price|ex-?factory)\b/i,

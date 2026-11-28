@@ -1,4 +1,4 @@
-/* ── OSINT Engine Types — ported from Sky Email Extractor RE ── */
+/* ── OSINT Engine Types, ported from Sky Email Extractor RE ── */
 
 /** Search result from search engine */
 export interface SearchResult {

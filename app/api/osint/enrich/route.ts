@@ -4,6 +4,7 @@ import { enrichLead } from "@/lib/osint/engine";
 import { MAX_CRAWL_PER_QUERY } from "@/lib/osint/config";
 import { enrichWithProviders } from "@/lib/osint/providers";
 import { checkAndDeductCredits } from "@/lib/credit-enforcement";
+import { isVerified, UNVERIFIED_RESPONSE } from "@/lib/require-verified";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
@@ -16,7 +17,7 @@ function getAuthUser(token: string) {
   return authClient.auth.getUser(token);
 }
 
-// POST /api/osint/enrich — enrich a single lead
+// POST /api/osint/enrich, enrich a single lead
 export async function POST(request: NextRequest) {
   try {
     // 1. Authenticate
@@ -28,8 +29,11 @@ export async function POST(request: NextRequest) {
     if (userError || !user) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
+    if (!isVerified(user)) {
+      return NextResponse.json(UNVERIFIED_RESPONSE, { status: 403 });
+    }
 
-    // 2. Check plan — enrichment only for Pro and Premium
+    // 2. Check plan, enrichment only for Pro and Premium
     const adminClient = createClient(supabaseUrl, supabaseServiceKey, {
       auth: { persistSession: false, autoRefreshToken: false },
     });
@@ -46,7 +50,7 @@ export async function POST(request: NextRequest) {
     }
     const enrichedPlan = planData.plan === "agency" ? "premium" : planData.plan;
     if (enrichedPlan !== "pro" && enrichedPlan !== "premium") {
-      return NextResponse.json({ error: "Upgrade required — enrichment is only available on Pro and Premium plans" }, { status: 403 });
+      return NextResponse.json({ error: "Upgrade required, enrichment is only available on Pro and Premium plans" }, { status: 403 });
     }
 
     // 3. Parse request body
@@ -128,7 +132,7 @@ export async function POST(request: NextRequest) {
       maxCrawlPerQuery: MAX_CRAWL_PER_QUERY,
     });
 
-    // 4b. Tier-2 paid providers (Apify / Dropleads) — fired ONLY when the
+    // 4b. Tier-2 paid providers (Apify / Dropleads), fired ONLY when the
     //     free Tier-1 engine found no email. Env-gated; a no-op with no keys.
     let business: unknown = null;
     if (result.emails.length === 0) {
@@ -157,7 +161,7 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // 5. Return results. Engine diagnostics are logged server-side only —
+    // 5. Return results. Engine diagnostics are logged server-side only -
     //    raw search/crawl failures must never surface in the customer UI.
     if (result.errors.length > 0) {
       console.warn("[osint] enrich diagnostics:", result.errors.join(" | "));

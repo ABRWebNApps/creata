@@ -1,23 +1,23 @@
-/* ── Email / Phone / URL extractor — ported from Sky's Boost.Regex and CEfBrushSource ── */
+/* ── Email / Phone / URL extractor, ported from Sky's Boost.Regex and CEfBrushSource ── */
 
 /** Standard email regex (RFC 5322 simplified) */
 const EMAIL_RE = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g;
 
-/** Obfuscated email regex — handles [at], [dot], at, dot patterns */
+/** Obfuscated email regex, handles [at], [dot], at, dot patterns */
 const OBFUSCATED_EMAIL_RE =
   /[a-zA-Z0-9._%+-]+\s*\[?at\]?\s*[a-zA-Z0-9.-]+\s*\[?dot\]?\s*[a-zA-Z]{2,}/gi;
 
-/** Email in text patterns — catches "email: user@domain", "📧 user@domain", etc */
+/** Email in text patterns, catches "email: user@domain", "📧 user@domain", etc */
 const EMAIL_PREFIX_RE = /(?:email|e-mail|mail|📧|✉️)[:\s]*([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/gi;
 
-/** Name-based email in plain text — catches "email user at domain dot com" */
+/** Name-based email in plain text, catches "email user at domain dot com" */
 const NAME_EMAIL_RE = /(?:email|contact|reach)[:\s]+([a-zA-Z]+(?:\s+[a-zA-Z]+)?)\s+at\s+([a-zA-Z0-9.-]+)\s+dot\s+([a-zA-Z]{2,})/gi;
 
 /** URL regex for extracting links from HTML/text */
 const URL_RE = /(https?:\/\/)[a-zA-Z0-9.\-]+(?:\.[a-zA-Z]{2,11})(?:\/[^\s"'<>]*)?/g;
 
 /**
- * Sky's file extension blacklist — URLs ending in these are skipped.
+ * Sky's file extension blacklist, URLs ending in these are skipped.
  * Direct port from Sky's `IsSkipExtension()` function.
  */
 const SKIP_EXTS = new Set([
@@ -32,16 +32,16 @@ const SKIP_EXTS = new Set([
 const BLOCKLIST_DOMAINS = new Set([
   "example.com", "example.org", "example.net",
   "domain.com", "test.com", "test.org",
-  // Search-engine internal — not real user emails
+  // Search-engine internal, not real user emails
   "duckduckgo.com",
-  // Error tracking / CI — hash emails, not real people
+  // Error tracking / CI, hash emails, not real people
   "sentry.io", "wixpress.com", "sentry-next.wixpress.com",
   // Placeholder / template domains
   "mysite.com", "yourbusiness.com", "yourwebsite.com",
   "mywebsite.com", "oursite.com", "samplesite.com",
   "placeholder.com", "yoursite.com", "theirsite.com",
 ]);
-// NOTE: We do NOT block gmail/yahoo/hotmail/outlook — those are real people's emails.
+// NOTE: We do NOT block gmail/yahoo/hotmail/outlook, those are real people's emails.
 // We only block obviously sample/fake domains and search-engine-internal addresses.
 
 /** Strip common prefixes that aren't actual emails */
@@ -160,7 +160,7 @@ export function extractEmails(
 
 /**
  * Extract URLs from HTML/text, filtering out file extensions.
- * Does NOT follow links — just extracts them from the page text.
+ * Does NOT follow links, just extracts them from the page text.
  */
 export function extractUrls(html: string): string[] {
   const raw = html.match(URL_RE) || [];
@@ -180,9 +180,9 @@ export function extractPhones(text: string, country: string = "ng"): string[] {
   const patterns: Record<string, RegExp> = {
     // Nigeria: +234 XXX XXX XXXX or 080XXXXXXX (exactly 11 digits starting with 0)
     ng: /(?:\+234[\s-]?\d{3}[\s-]?\d{3}[\s-]?\d{4}|0[7-9]\d{2}[\s-]?\d{3}[\s-]?\d{4})(?=\s|$|[.,!?()])/g,
-    // US/CA: +1 (XXX) XXX-XXXX or (XXX) XXX-XXXX — must be 10 digits after +1
+    // US/CA: +1 (XXX) XXX-XXXX or (XXX) XXX-XXXX, must be 10 digits after +1
     us: /(?:\+1[\s-]?)?\(?\d{3}\)?[\s-]?\d{3}[\s-]?\d{4}(?=\s|$|[.,!?()])/g,
-    // UK: +44 XXXX XXXXXX — 10-11 digit mobile/landline
+    // UK: +44 XXXX XXXXXX, 10-11 digit mobile/landline
     uk: /(?:\+44[\s-]?\d{4}[\s-]?\d{5,6}|0\d{4}[\s-]?\d{5,6})(?=\s|$|[.,!?()])/g,
     // Global: only match properly formatted numbers with +
     global: /\+\d{1,3}[\s-]?\d{4,}[\s-]?\d{4,}(?=\s|$|[.,!?()])/g,
@@ -229,7 +229,7 @@ function cleanPhone(raw: string): string | null {
   if (digits.startsWith("178776")) return null; // Instagram media IDs
   if (digits.startsWith("10460")) return null; // Instagram user IDs
   if (digits.startsWith("3888") && digits.length > 10) return null; // YouTube channel IDs
-  // Filter dates (20260825 style — 8-digit numbers that look like dates)
+  // Filter dates (20260825 style, 8-digit numbers that look like dates)
   if (digits.length === 8 && /^(20|19)\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])$/.test(digits)) return null;
   // Filter pure timestamps (13+ digit numbers starting with timestamp ranges)
   if (digits.length >= 13) return null;
@@ -263,7 +263,7 @@ function cleanPhone(raw: string): string | null {
 }
 
 /**
- * Extract email from a structured bio field directly (fast path —
+ * Extract email from a structured bio field directly (fast path -
  * no browser needed, runs synchronously).
  */
 export function extractEmailsFromBio(bio: string | null): string[] {
@@ -273,7 +273,7 @@ export function extractEmailsFromBio(bio: string | null): string[] {
 }
 
 /**
- * Extract website from bio — looks for common patterns like
+ * Extract website from bio, looks for common patterns like
  * "http://...", "www...." or "website: example.com"
  */
 export function extractWebsiteFromBio(bio: string | null): string | null {
@@ -288,7 +288,7 @@ export function extractWebsiteFromBio(bio: string | null): string | null {
 }
 
 /**
- * Free email providers — real people use these, but custom domains
+ * Free email providers, real people use these, but custom domains
  * (like @drchijiokeadimike.com) are stronger indicators of
  * ownership/identity. Used for confidence scoring.
  */
@@ -354,4 +354,4 @@ function escapeRegex(s: string): string {
 }
 
 // NOTE: generateProbableEmails is implemented in engine.ts (the orchestrator uses it).
-// The extractor module only provides extraction + confidence scoring — no generation.
+// The extractor module only provides extraction + confidence scoring, no generation.

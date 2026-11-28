@@ -105,7 +105,7 @@ export async function filterRelevantLeads<T extends Candidate>(query: string, ca
     const batch = unresolved.slice(offset, offset + 10);
     const judgementList = await llmJudgements(query, batch.map(({ candidate }) => ({ ...candidate, user_offer: userOffer, target_regions: targetRegions })), mustBe, mustNotBe, geoFilter);
     if (!judgementList) {
-      // LLM unavailable — fall back to lenient heuristic: accept any creator not hard-rejected
+      // LLM unavailable, fall back to lenient heuristic: accept any creator not hard-rejected
       // that has keyword-matched content OR a real-looking bio
       batch.forEach(({ candidate, hash }) => {
         const text = [candidate.bio, candidate.matched_caption, candidate.matched_comment].filter(Boolean).join(" ");

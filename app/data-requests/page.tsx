@@ -28,7 +28,7 @@ export default function DataRequestsPage() {
       <p>
         Our search features surface content that is already publicly available on
         third-party platforms. If you want that information gone from the source, the
-        fastest route is a request to the platform itself — removing it there removes it
+        fastest route is a request to the platform itself, removing it there removes it
         from what we can retrieve.
       </p>
       <p>
@@ -41,7 +41,7 @@ export default function DataRequestsPage() {
           "your name and the email address we should reply to",
           "the profile or handle concerned, and the platform (for example a TikTok handle)",
           "a link to the specific content if you have one",
-          "what you want us to do — remove it, stop showing it, correct it, or tell you what we hold",
+          "what you want us to do, remove it, stop showing it, correct it, or tell you what we hold",
           "the right you are relying on, if you know it",
         ]}
       />
@@ -58,7 +58,7 @@ export default function DataRequestsPage() {
           "Acknowledge your request and explain what we need from you",
           "Respond substantively within one month, or within two months for complex requests, telling you if we need the extra time",
           "Delete or suppress the data from the service, and delete it from our records, unless the law requires us to keep it",
-          "Where the data is held by a customer rather than by us, forward your request to them and tell you that we have done so — we do not control what a customer has already exported or saved, and we cannot delete a copy that we do not hold",
+          "Where the data is held by a customer rather than by us, forward your request to them and tell you that we have done so, we do not control what a customer has already exported or saved, and we cannot delete a copy that we do not hold",
         ]}
       />
       <p>
@@ -84,8 +84,8 @@ export default function DataRequestsPage() {
 
       <PolicyHeading>Your other rights</PolicyHeading>
       <p>
-        Full detail of the rights available to you — access, rectification, erasure,
-        restriction, objection, portability, and withdrawal of consent — is set out in our{" "}
+        Full detail of the rights available to you, access, rectification, erasure,
+        restriction, objection, portability, and withdrawal of consent, is set out in our{" "}
         <Link className="underline" href="/privacy-policy">Privacy Policy</Link>.
       </p>
     </PolicyShell>

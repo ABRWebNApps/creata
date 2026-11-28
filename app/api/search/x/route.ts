@@ -83,7 +83,7 @@ export async function POST(request: NextRequest) {
     const pendingProfiles: { username: string; matched_comment: string | null; basicInfo: any; threadsProfileUrl?: string | null }[] = [];
 
     // PHASE 1: Search Threads by keyword to discover social media creators (1 credit per keyword)
-        // PARALLEL — sequential made this the slowest route (10 keywords x ~40s).
+        // PARALLEL, sequential made this the slowest route (10 keywords x ~40s).
         await Promise.all(keywords.map(async (keyword) => {
           try {
             const searchUrl = `https://api.scrapecreators.com/v1/threads/search?query=${encodeURIComponent(keyword + (tier && tier !== "Global" ? ` ${tier}` : ""))}&count=60`;
@@ -124,7 +124,7 @@ export async function POST(request: NextRequest) {
           }
         }));
 
-    // PHASE 2: Fetch X/Twitter profiles for detail — up to 15 profile fetches
+    // PHASE 2: Fetch X/Twitter profiles for detail, up to 15 profile fetches
     const maxProfileFetches = searchMode === "painpoints" ? 10 : 15;
     const profilesToFetch = pendingProfiles.slice(0, maxProfileFetches);
 
@@ -150,7 +150,7 @@ export async function POST(request: NextRequest) {
       const pendingInfo = pendingProfiles[i] || null;
 
       if (result.status === "rejected" || !result.value?.profileData?.username) {
-        // X/Twitter profile not found for this handle — fall back to Threads data
+        // X/Twitter profile not found for this handle, fall back to Threads data
         if (!pendingInfo) continue;
         const tc = pendingInfo.basicInfo || {};
         const followerCount = 0; // Threads doesn't expose follower count

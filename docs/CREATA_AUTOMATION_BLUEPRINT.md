@@ -5,14 +5,14 @@
  Status: PLAN (no code written yet)
  Author: Grace, for BNF
  Date: 2026-10-28
- Reference model studied: chrisx.ai (Chris Lee) — 4 engine pages
+ Reference model studied: chrisx.ai (Chris Lee), 4 engine pages
  Golden rule: this does NOT change Creata's vision. Search-by-intent
  stays the front door. We only ADD two things behind it.
  Deliberately OUT of scope: running ads. No ads-money / ads-make /
  ads-launch inside the product, ever.
 
 ──────────────────────────────────────────────────────────────────
- PART 0 — WHAT CREATA ALREADY IS (read off the code, not guessed)
+ PART 0, WHAT CREATA ALREADY IS (read off the code, not guessed)
 ──────────────────────────────────────────────────────────────────
 
 Stack (package.json): Next.js 16.2.10 (app router), React 19,
@@ -22,7 +22,7 @@ main, GitHub Actions in .github/workflows/deploy.yml).
 
 What the product does today (from app/page.tsx landing copy):
   "Search TikTok, Instagram, X, LinkedIn and Facebook by what people
-   are actually saying — a complaint, a question, a caption — and get
+   are actually saying, a complaint, a question, a caption, and get
    the buying signal plus the pain point analysis that tells you what
    to say next."
   - 5 platforms, one query. Credits roll over month to month.
@@ -69,19 +69,19 @@ It produces "here is the lead + what to say." It does NOT yet:
   (B) turn a qualified prospect into an OFFER (the genesis flow).
 
 ──────────────────────────────────────────────────────────────────
- PART 1 — THE ENGINE, SET RIGHT (insight-first)
+ PART 1, THE ENGINE, SET RIGHT (insight-first)
 ──────────────────────────────────────────────────────────────────
 
 Creata is NOT a lead-gen tool. It is a customer-acquisition tool that
 is native to social media: it searches by INSIGHT. The unit of value is
-the SIGNAL — "the second somebody said, out loud, that they needed this"
-— not the profile. The canonical pipeline, confirmed in the code:
+the SIGNAL, "the second somebody said, out loud, that they needed this"
+- not the profile. The canonical pipeline, confirmed in the code:
 
   1. INSIGHT   user types what their buyer would say ("tired of manual
                invoicing").                                    [exists]
   2. SEARCH    /api/ai/generate-keywords → 5-platform search.    [exists]
   3. SIGNAL    every match carries matched_comment / matched_caption
-               — the actual words.                               [exists]
+              , the actual words.                               [exists]
   4. PAIN      suggestPainPoints(...) analyses each match's text. [exists]
   5. PROFILE   who said it: handle, nickname, bio (structured).   [exists]
   6. ENRICH    contact + business for that author (Pro/Premium).  [A→v2]
@@ -89,24 +89,24 @@ the SIGNAL — "the second somebody said, out loud, that they needed this"
 
 So signal + pain come FIRST and are the product's core; the profile is
 "who said which"; enrichment is downstream. Enrichment is attached to a
-saved_lead that ALREADY holds the signal + pain — so the "which" is
+saved_lead that ALREADY holds the signal + pain, so the "which" is
 never lost (matches the existing data model).
 
 TWO ROLES FOR THE FILTER-SEARCH ACTOR (both in Phase 1):
-  SOURCE  — sourceProfilesByFilters(): pull PROFILES by ICP filters
+  SOURCE , sourceProfilesByFilters(): pull PROFILES by ICP filters
             (title / seniority / country / company size). These are the
             people whose own content Creata then reads for signal+pain.
-            This is "stage one" — the who, discovered by ICP.
-  ENRICH  — enrichWithProviders(): fetch the contact for the author of a
+            This is "stage one", the who, discovered by ICP.
+  ENRICH , enrichWithProviders(): fetch the contact for the author of a
             signal we already hold, only after identity corroboration.
 
 The offer step (Phase 2) is the genesis flow (offer → demo → close)
 rebuilt INSIDE Creata. The chrisx.ai idea we borrow is per-vertical
-"Engines" — productized, pre-packaged offers per niche. We take the
+"Engines", productized, pre-packaged offers per niche. We take the
 SHAPE, not their ad-running. Creata never runs ads.
 
 ──────────────────────────────────────────────────────────────────
- PART 2 — FEATURE A: CONTACT + BUSINESS ENRICHMENT
+ PART 2, FEATURE A: CONTACT + BUSINESS ENRICHMENT
           (Apify / Dropleads behind the existing Enrich button)
 ──────────────────────────────────────────────────────────────────
 
@@ -123,7 +123,7 @@ Cascade design:
         when we have it). Output: VERIFIED email + title + company.
         Proven in our 100-lead run. ~$0.002/lead + $0.05 start.
     A2. Dropleads (secondary)
-        POST /api/v2/prime-db/leads/enrich — reveals email (charged).
+        POST /api/v2/prime-db/leads/enrich, reveals email (charged).
         X-API-Key header, base https://prime.dropleads.io
         KNOWN BUG: search/count routes hang forever (curl exit 000).
         So: only call /enrich when we already hold a company identity;
@@ -169,10 +169,10 @@ Acceptance for Feature A:
     leads, in the same response shape the UI already consumes.
   - No regression: Tier-1-only leads behave exactly as today.
   - Apify free-tier cap (100 leads/month) can never bill Creata
-    platform-wide — it bills the USER's credit, gated per plan.
+    platform-wide, it bills the USER's credit, gated per plan.
 
 ──────────────────────────────────────────────────────────────────
- PART 3 — FEATURE B: GENESIS "OFFER" INSIDE CREATA (the broadening)
+ PART 3, FEATURE B: GENESIS "OFFER" INSIDE CREATA (the broadening)
 ──────────────────────────────────────────────────────────────────
 
 The genesis flow today lives OUTSIDE the product, in Codex/Claude
@@ -189,7 +189,7 @@ Trigger point (must use data that already exists on the lead):
                         ideal_customer, target_regions, main_goal)
                                           ← the user's own context
   So the offer is generated FROM the prospect's real signal + the
-  user's real business. No invented facts — carries the genesis rule.
+  user's real business. No invented facts, carries the genesis rule.
 
 The 3 sub-features map 1:1 to the 3 genesis agents:
 
@@ -213,12 +213,12 @@ The 3 sub-features map 1:1 to the 3 genesis agents:
 
   B3. SALES SCRIPT  (genesis-close)
      Route:  app/api/offer/script/route.ts
-     Output: offer_scripts JSONB — the message, the call, the 5
+     Output: offer_scripts JSONB, the message, the call, the 5
              objections, the yes, the no-show, the 3 follow-ups.
      Links:  booking + payment. Creata ALREADY has Paystack (for its
              own subs). For the user's payment link we use THEIR own
              link (paste/connect), NOT ours. No Cal.com dependency
-             in v1 — accept a pasted booking URL. (Keeps it real.)
+             in v1, accept a pasted booking URL. (Keeps it real.)
 
 New / changed files:
   app/api/offer/generate/route.ts   ← NEW
@@ -239,12 +239,12 @@ Store job state in an `offer_jobs` table (or reuse osint_queries
 pattern). The UI polls; no long-held serverless request.
 
 ──────────────────────────────────────────────────────────────────
- PART 4 — THE chrisx.ai IDEA, ADAPTED (the "Engines")
+ PART 4, THE chrisx.ai IDEA, ADAPTED (the "Engines")
 ──────────────────────────────────────────────────────────────────
 
 What Chris Lee actually built (from the 4 pages I read):
   "Copy the #1 in your market." For each vertical he ships an
-  *Engine* page — Case Engine (law), Realty Engine (real estate),
+  *Engine* page, Case Engine (law), Realty Engine (real estate),
   Dental Engine (dental), Business (generic). Same skeleton every
   time: The work (a real market preview) → Who it's for (3 pains) →
   See the work first (4 steps: Bring them in / Catch them / Close
@@ -264,7 +264,7 @@ The idea we take (NO ads):
     - the standing objection set
   Creata already has the bones for this: app/leads/categories +
   app/api/categories + pain_points. Engines are a thin preset layer
-  on top of what exists — not a rebuild.
+  on top of what exists, not a rebuild.
 
 The "1 step fixed a week" loop, minus ads:
   The chrisx recurring value is weekly iteration on the ONE leaking
@@ -274,10 +274,10 @@ The "1 step fixed a week" loop, minus ads:
   idea, zero ad spend.
 
 ──────────────────────────────────────────────────────────────────
- PART 5 — PHASES (each produces a real, testable artefact)
+ PART 5, PHASES (each produces a real, testable artefact)
 ──────────────────────────────────────────────────────────────────
 
-PHASE 0 — Foundations (3–5 days)
+PHASE 0, Foundations (3–5 days)
   0.1  Migration 12: lead_business table + RLS (copy the 03 pattern).
   0.2  Migration 13: widen lead_emails.source enum.
   0.3  lib/osint/providers.ts skeleton + env wiring (APIFY_TOKEN,
@@ -286,7 +286,7 @@ PHASE 0 — Foundations (3–5 days)
   Deliverable: empty provider layer that runs Tier 1 and logs Tier 2
   as "would-call". Acceptance: zero behaviour change to users.
 
-PHASE 1 — Enrichment v2 (1–2 weeks)
+PHASE 1, Enrichment v2 (1–2 weeks)
   1.1  providers/apify.ts: run braveleads actor, poll run, map to
        lead_emails/lead_business. (REUSE the input shape from the
        100-lead run: personTitle, personCountry, companyEmployeeSize.)
@@ -298,7 +298,7 @@ PHASE 1 — Enrichment v2 (1–2 weeks)
   business details. Acceptance: gold set of 20 leads, measure yield
   lift vs. Tier-1-only; cost per verified email recorded.
 
-PHASE 2 — Offer builder = genesis-offer (2 weeks)
+PHASE 2, Offer builder = genesis-offer (2 weeks)
   2.1  Migration 14: offers / offer_jobs + RLS.
   2.2  app/api/offer/generate + /status (async job pattern).
   2.3  Offer editor UI off the lead detail page.
@@ -308,34 +308,34 @@ PHASE 2 — Offer builder = genesis-offer (2 weeks)
   Acceptance: generated offer on 10 real leads, buyer-quote column
   refused when no signal exists.
 
-PHASE 3 — Demo generator = genesis-demo (2 weeks)
+PHASE 3, Demo generator = genesis-demo (2 weeks)
   3.1  app/api/offer/demo (single-file HTML per trade shape).
   3.2  Preview + export in the offer editor.
   3.3  No-slop checks ported from the genesis references.
   Deliverable: a downloadable working demo per offer.
 
-PHASE 4 — Sales script = genesis-close (1 week)
+PHASE 4, Sales script = genesis-close (1 week)
   4.1  app/api/offer/script → offer_scripts JSONB.
   4.2  Pasted booking URL + the USER's own payment link (their
        Paystack/Stripe link, never Creata's).
   4.3  Objections pulled from BUYER WORDS, not invented.
   Deliverable: message + call + objections + follow-ups per offer.
 
-PHASE 5 — Engines / verticals (1–2 weeks)
+PHASE 5, Engines / verticals (1–2 weeks)
   5.1  Engine preset table (or JSON presets) + picker at search time.
   5.2  Seed 3 engines: e.g. B2B AI agency, real estate, local service.
   5.3  Weekly re-search loop per engine (cron) → new signals surfaced.
   Deliverable: a user searches inside an Engine and gets a full
   signal→offer funnel tuned to that niche.
 
-PHASE 6 — Pricing / gating / admin (ongoing)
+PHASE 6, Pricing / gating / admin (ongoing)
   6.1  Add the offer step to Basic/Pro/Premium tiering.
   6.2  Admin: usage, cost per user (Apify spend), offer counts.
   6.3  Update pricing page + landing copy ("...and then build the
        offer, in the same tab").
 
 ──────────────────────────────────────────────────────────────────
- PART 6 — UI WIREFRAME (what the user actually clicks)
+ PART 6, UI WIREFRAME (what the user actually clicks)
 ──────────────────────────────────────────────────────────────────
 
 Lead detail page (app/leads/[id]) becomes a 4-step rail:
@@ -350,14 +350,14 @@ Lead detail page (app/leads/[id]) becomes a 4-step rail:
         └─ Tab 3  SCRIPT  message / call / objections / links
                                      └─ Export / copy to clipboard
 
-New top-level nav item: "Offers" (app/offers) — every built offer,
+New top-level nav item: "Offers" (app/offers), every built offer,
 its engine, and its status (draft → demoed → ready to send).
 
 Nothing sends. Nothing deploys. Same as the genesis rule the whole
-squad already obeys — the user sends by hand.
+squad already obeys, the user sends by hand.
 
 ──────────────────────────────────────────────────────────────────
- PART 7 — WHAT WE DELIBERATELY DO NOT DO
+ PART 7, WHAT WE DELIBERATELY DO NOT DO
 ──────────────────────────────────────────────────────────────────
 
   - No ads. No ads-money / ads-make / ads-launch in-product. (BNF's
@@ -366,11 +366,11 @@ squad already obeys — the user sends by hand.
   - No hosting the demo for the prospect. Export only (genesis rule).
   - No change to the core vision: intent search remains the front
     door and the first screen. The offer is a value-add behind it.
-  - No new invented facts anywhere — the no-invention law from the
+  - No new invented facts anywhere, the no-invention law from the
     genesis skills becomes a validator in the API.
 
 ──────────────────────────────────────────────────────────────────
- PART 8 — HONEST RISKS / OPEN QUESTIONS (no guessing)
+ PART 8, HONEST RISKS / OPEN QUESTIONS (no guessing)
 ──────────────────────────────────────────────────────────────────
 
   R1  Vercel function duration limits → offer/demo MUST be an async
@@ -385,16 +385,16 @@ squad already obeys — the user sends by hand.
       product already has a consent path.
   R6  Cost per verified email must be measured before pricing is set.
   R7  Where does the OPENAI/AI key come from for offer generation?
-      generate-keywords already uses one — reuse the same provider.
+      generate-keywords already uses one, reuse the same provider.
 
   OPEN QUESTIONS FOR BNF:
   Q1  Bill the Apify/Dropleads cost to the user's CREDIT, or eat it
       into the plan price? (Blocker for Phase 1.)
   Q2  Launch with which 3 Engines first? (Blocker for Phase 5.)
-  Q3  Offer generation model/provider — reuse the keyword-gen key?
+  Q3  Offer generation model/provider, reuse the keyword-gen key?
   Q4  Do we want the demo exported as HTML only, or also a hosted
       preview link inside Creata (not public)?
 
 ══════════════════════════════════════════════════════════════════
- END — no code written yet. Approve a phase and I start Phase 0.
+ END, no code written yet. Approve a phase and I start Phase 0.
 ══════════════════════════════════════════════════════════════════

@@ -1,4 +1,4 @@
-/* ── Page Crawler — Firecrawl-scrape primary, direct fetch fallback ── */
+/* ── Page Crawler, Firecrawl-scrape primary, direct fetch fallback ── */
 /* Firecrawl scrape gets us the page content reliably (bypasses Vercel IP  */
 /* blocks). Direct fetch tried first (no credit cost), Firecrawl on fail.   */
 
@@ -66,7 +66,7 @@ export async function crawlPage(url: string): Promise<CrawlResult> {
   }
 
   // Strategy 2: Firecrawl scrape (1 credit, reliable).
-  // ALWAYS fall back to Firecrawl when direct fetch gave us nothing —
+  // ALWAYS fall back to Firecrawl when direct fetch gave us nothing -
   // Vercel IPs get blocked by most sites, so direct fetch is often empty.
   if (!content) {
     const fcContent = await firecrawlScrape(normalizedUrl);
@@ -76,7 +76,7 @@ export async function crawlPage(url: string): Promise<CrawlResult> {
   }
 
   // Strategy 3: For social/contact pages, ALSO prefer Firecrawl content
-  // even when direct fetch worked — Firecrawl renders JS and gets the
+  // even when direct fetch worked, Firecrawl renders JS and gets the
   // full page, not just initial HTML.
   if (content && isSocialOrContactUrl(normalizedUrl)) {
     const fcContent = await firecrawlScrape(normalizedUrl);
@@ -111,7 +111,7 @@ export async function crawlPage(url: string): Promise<CrawlResult> {
 
 /**
  * Check if a URL is a social media or contact page where JS rendering
- * matters — always use Firecrawl for these.
+ * matters, always use Firecrawl for these.
  */
 function isSocialOrContactUrl(url: string): boolean {
   const lower = url.toLowerCase();

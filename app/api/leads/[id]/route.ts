@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { isVerified, UNVERIFIED_RESPONSE } from "@/lib/require-verified";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
@@ -30,6 +31,7 @@ export async function GET(
 
     const { data: { user }, error: userError } = await getAuthUser(token);
     if (userError || !user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!isVerified(user)) return NextResponse.json(UNVERIFIED_RESPONSE, { status: 403 });
 
     const admin = getAdminClient();
     const { data, error } = await admin
@@ -64,6 +66,7 @@ export async function DELETE(
 
     const { data: { user }, error: userError } = await getAuthUser(token);
     if (userError || !user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!isVerified(user)) return NextResponse.json(UNVERIFIED_RESPONSE, { status: 403 });
 
     const admin = getAdminClient();
     const { error } = await admin
@@ -91,6 +94,7 @@ export async function PATCH(
 
     const { data: { user }, error: userError } = await getAuthUser(token);
     if (userError || !user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!isVerified(user)) return NextResponse.json(UNVERIFIED_RESPONSE, { status: 403 });
 
     const updates = await request.json();
     const admin = getAdminClient();

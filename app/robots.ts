@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: "*",
         allow: "/",
       },
-      // Permissive for AI crawlers — being excluded means being invisible
+      // Permissive for AI crawlers, being excluded means being invisible
       {
         userAgent: "GPTBot",
         allow: "/",

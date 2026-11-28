@@ -14,7 +14,7 @@ type HeroVideoProps = {
 
 export default function HeroVideo({
   videoId,
-  title = "Creata — how it works",
+  title = "Creata, how it works",
   className = "",
 }: HeroVideoProps) {
   const params = new URLSearchParams({

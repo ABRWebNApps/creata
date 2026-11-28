@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { isVerified, UNVERIFIED_RESPONSE } from "@/lib/require-verified";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
@@ -25,6 +26,9 @@ export async function GET(request: NextRequest) {
     const { data: { user }, error: userError } = await authClient.auth.getUser(token);
     if (userError || !user) {
       return NextResponse.json({ error: "Invalid session" }, { status: 401 });
+    }
+    if (!isVerified(user)) {
+      return NextResponse.json(UNVERIFIED_RESPONSE, { status: 403 });
     }
 
     // Use admin client for DB (bypasses RLS)

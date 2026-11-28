@@ -14,7 +14,7 @@ export const supabase = createClient(supabaseUrl, supabaseKey, {
   },
 });
 
-// Server-side admin client (bypasses RLS — use only in route handlers)
+// Server-side admin client (bypasses RLS, use only in route handlers)
 // Logs a loud warning on startup if SUPABASE_SERVICE_ROLE_KEY is missing,
 // then falls back to the anon key (RLS applies, queries will be empty).
 // The individual route handlers will surface the real error as a 500.

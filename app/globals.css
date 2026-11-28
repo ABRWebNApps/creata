@@ -111,7 +111,7 @@ select {
   overflow: hidden;
 }
 
-/* Row 1 — scrolls left */
+/* Row 1, scrolls left */
 .marquee-left-track {
   overflow: hidden;
   width: 100%;
@@ -126,7 +126,7 @@ select {
   100% { transform: translateX(-50%); }
 }
 
-/* Row 2 — scrolls right (starts at -50%, moves to 0) */
+/* Row 2, scrolls right (starts at -50%, moves to 0) */
 .marquee-right-track {
   overflow: hidden;
   width: 100%;
@@ -167,6 +167,79 @@ select {
   animation: pulse-live 1.6s ease-in-out infinite;
 }
 
+/* Analytics bars (landing eyebrow) */
+.analytics-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 16px;
+}
+.analytics-bars span {
+  width: 3px;
+  height: 100%;
+  border-radius: 1px;
+  background: currentColor;
+  transform-origin: bottom;
+  animation: analytics-bar 1.4s ease-in-out infinite;
+}
+@keyframes analytics-bar {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+
+/* Social proof popup icon pop */
+.proof-icon {
+  animation: proof-pop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes proof-pop {
+  0% { transform: scale(0.5) rotate(-12deg); opacity: 0; }
+  70% { transform: scale(1.12) rotate(4deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); }
+}
+
+/* Landing entrance animations (used by components/landing) */
+.animate-slide-up {
+  animation: slide-up 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-fade-in {
+  animation: fade-in 0.8s ease-out both;
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Hero headline punch-in */
+.hero-punch {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.45em) scale(0.92);
+  filter: blur(6px);
+  animation: hero-punch-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+@keyframes hero-punch-in {
+  0% { opacity: 0; transform: translateY(0.45em) scale(0.92); filter: blur(6px); }
+  60% { opacity: 1; transform: translateY(-0.05em) scale(1.03); filter: blur(0); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+.hero-shimmer {
+  background-image: linear-gradient(90deg, #2563eb, #7c3aed, #06b6d4, #2563eb);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  background-size: 200% auto;
+  animation: hero-punch-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards,
+    hero-shimmer 3s linear 1s infinite;
+}
+@keyframes hero-shimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
 /* Smooth transition defaults */
 button, a, input, select, textarea {
   transition-property: background-color, border-color, color, opacity, transform, box-shadow;
@@ -197,3 +270,62 @@ button, a, input, select, textarea {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ── Dark mode (fix list item 1) ─────────────────────────────────────────────
+   Class-based variant so the toggle and the system preference drive the same
+   switch. Tokens are remapped first (covers bg-background / text-foreground),
+   then the fixed light utilities used by pages that predate dark: styling. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+.dark {
+  --color-paper: #0b1120;
+  --color-paper-tint: #0f172a;
+  --color-ink: #e8ecf4;
+  --color-ink-soft: #a3adc0;
+  --color-background: #0b1120;
+  --color-foreground: #e8ecf4;
+  --color-muted: #0f172a;
+  --color-muted-foreground: #a3adc0;
+  --color-popover: #0f172a;
+  --color-popover-foreground: #e8ecf4;
+  --color-card: #0f172a;
+  --color-card-foreground: #e8ecf4;
+  --color-accent: #16233d;
+  --color-accent-foreground: #e8ecf4;
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-input: rgba(255, 255, 255, 0.14);
+}
+
+/* Unlayered, so these beat Tailwind's layered utilities. */
+.dark body { background-color: #0b1120; color: #e8ecf4; }
+.dark .bg-white { background-color: #0f172a; }
+.dark .bg-white\/80 { background-color: rgba(11, 17, 32, 0.8); }
+.dark .bg-gray-50 { background-color: #111c2e; }
+.dark .bg-gray-100 { background-color: #16233d; }
+.dark .bg-blue-50 { background-color: rgba(37, 99, 235, 0.12); }
+.dark .bg-emerald-50 { background-color: rgba(16, 185, 129, 0.12); }
+.dark .bg-red-50 { background-color: rgba(239, 68, 68, 0.12); }
+.dark .bg-amber-50 { background-color: rgba(245, 158, 11, 0.12); }
+.dark .text-gray-900, .dark .text-black { color: #f1f5f9; }
+.dark .text-gray-800 { color: #e2e8f0; }
+.dark .text-gray-700 { color: #cbd5e1; }
+.dark .text-gray-600 { color: #b6c2d3; }
+.dark .text-gray-500 { color: #94a3b8; }
+.dark .text-gray-400 { color: #7d8a9d; }
+.dark .text-red-700 { color: #fca5a5; }
+.dark .border-gray-100 { border-color: rgba(255, 255, 255, 0.08); }
+.dark .border-gray-200 { border-color: rgba(255, 255, 255, 0.12); }
+.dark .border-black\/\[0\.06\] { border-color: rgba(255, 255, 255, 0.1); }
+.dark .divide-gray-100 > * + * { border-color: rgba(255, 255, 255, 0.08); }
+.dark input, .dark textarea, .dark select { color-scheme: dark; }
+.dark input::placeholder, .dark textarea::placeholder { color: #64748b; }
+.dark .shadow-sm, .dark .shadow-md, .dark .shadow-lg, .dark .shadow-xl {
+  box-shadow: 0 14px 34px -20px rgba(0, 0, 0, 0.85);
+}
+.dark .from-blue-50 { --tw-gradient-from: #0e1729; }
+.dark .via-indigo-50 { --tw-gradient-via: #101a2f; }
+.dark .to-purple-50 { --tw-gradient-to: #131a33; }
+.dark .hover\:bg-gray-50:hover { background-color: #16233d; }
+
+/* Dark mode toggle for the scrollbar, so the page does not flash white. */
+.dark ::-webkit-scrollbar { background-color: #0b1120; }

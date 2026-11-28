@@ -7,7 +7,7 @@
 export const COMPANY_NAME = "Creata";
 export const WEBSITE_URL = "https://creata.tech";
 
-/** Role addresses — these mailboxes must exist and be monitored. */
+/** Role addresses, these mailboxes must exist and be monitored. */
 export const PRIVACY_EMAIL = "privacy@creata.tech";
 export const DPO_EMAIL = "dpo@creata.tech";
 export const LEGAL_EMAIL = "legal@creata.tech";
@@ -23,18 +23,18 @@ export const POSTAL_ADDRESS = "";
 /** Bump this whenever the policies change. It is written into each new
  *  account's consent record so you can prove which version was accepted.
  *  Kept in step with the cookie-consent version so there is one number to
- *  reason about — bump BOTH when a policy materially changes. */
+ *  reason about, bump BOTH when a policy materially changes. */
 export { CONSENT_POLICY_VERSION as POLICY_VERSION } from "@/lib/consent";
 export const EFFECTIVE_DATE = "30th October, 2026";
 export const LAST_UPDATED = "30th October, 2026";
 
 /** Minimum age. Creata is a business tool: 18+, so we never knowingly process
- *  a child's data (NDPA s.31 — a child is under 18). */
+ *  a child's data (NDPA s.31, a child is under 18). */
 export const MINIMUM_AGE = 18;
 
 export const GOVERNING_LAW = "the Federal Republic of Nigeria";
 
-/** Sub-processors actually in use. Keep this list honest — it is a legal
+/** Sub-processors actually in use. Keep this list honest, it is a legal
  *  representation. Remove an entry when you stop using the vendor. */
 export const SUBPROCESSORS: { name: string; purpose: string; location: string; url: string }[] = [
   {

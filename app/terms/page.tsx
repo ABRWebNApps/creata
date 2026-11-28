@@ -62,7 +62,7 @@ export default function TermsPage() {
           "bypass access controls, paywalls, rate limits or authentication on any platform",
           "collect data unlawfully, or in breach of the terms of the platform it came from",
           "harass, stalk, defame, or discriminate against any person",
-          "send unsolicited or unlawful communications — every marketing message you send must comply with the law that applies to you and your recipient, including a working opt-out",
+          "send unsolicited or unlawful communications, every marketing message you send must comply with the law that applies to you and your recipient, including a working opt-out",
           "resell, sublicense, or make the service available to third parties unless we agree in writing",
           "reverse engineer, scrape, or overload the service, or use it to build a competing product",
           "process special category data or children's data with the service",
@@ -93,7 +93,7 @@ export default function TermsPage() {
         Refunds: if the service is materially not as described and we cannot fix it, you
         may ask for a refund of the unused portion of your current period within 14 days of
         the problem arising. We do not refund a period you have already used, and we do not
-        refund solely because results did not produce a sale — search results are
+        refund solely because results did not produce a sale, search results are
         probabilistic by nature.
       </p>
 

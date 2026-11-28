@@ -83,7 +83,7 @@ export default function Home() {
     } catch (err: any) {
       setError(
         err?.name === "AbortError"
-          ? "Search timed out — the platforms were slow. Try again or narrow the query."
+          ? "Search timed out, the platforms were slow. Try again or narrow the query."
           : err.message
       );
     } finally {
@@ -154,16 +154,15 @@ export default function Home() {
             </div>
 
             <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.1] mb-4 sm:mb-5">
-              Find your next
+              <span className="hero-punch" style={{ animationDelay: "0ms" }}>YOUR</span>{" "}
+              <span className="hero-punch" style={{ animationDelay: "180ms" }}>AGENTIC</span>
               <br />
-              <span className="gradient-text">
-                social media lead
+              <span className="gradient-text hero-punch hero-shimmer" style={{ animationDelay: "360ms" }}>
+                SALESFORCE
               </span>
-              <br />
-              in seconds, not weeks.
             </h1>
             <p className="text-base sm:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed px-2 sm:px-0">
-              Creata turns any idea into a pipeline of real people who want what you're selling — filtered by platform, niche, and location. No spreadsheets. No manual scrolling.
+              Creata turns any idea into a pipeline of real people who want what you're selling, filtered by platform, niche, and location. No spreadsheets. No manual scrolling.
             </p>
           </div>
 
@@ -176,7 +175,7 @@ export default function Home() {
                 {subscription.creditsRemaining === 1 ? "credit" : "credits"} left{" "}
                 {subscription.plan === "free" ? (
                   <Link href="/pricing" className="text-blue-600 hover:underline font-medium">
-                    — upgrade for more
+                   , upgrade for more
                   </Link>
                 ) : null}
               </span>
@@ -252,7 +251,7 @@ export default function Home() {
                       ? "Account blocked"
                       : "Account suspended"
                     : !subscription?.creditsRemaining
-                    ? "Out of rips — upgrade"
+                    ? "Out of rips, upgrade"
                     : searchMode === "painpoints" ? "Analyze" : "Discover"
                   : "Sign in to search"}
               </button>
@@ -299,7 +298,7 @@ export default function Home() {
               {/* TikTok is the fully tuned engine; the other platforms are still being calibrated. */}
               {platform !== "tiktok" && (
                 <p className="w-full order-last text-xs text-center text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-1.5">
-                  {platform === "x" ? "X" : platform === "facebook" ? "Facebook" : platform[0].toUpperCase() + platform.slice(1)} is in <strong>beta</strong> — signal quality is still being calibrated. TikTok is the fully tuned engine.
+                  {platform === "x" ? "X" : platform === "facebook" ? "Facebook" : platform[0].toUpperCase() + platform.slice(1)} is in <strong>beta</strong>, signal quality is still being calibrated. TikTok is the fully tuned engine.
                 </p>
               )}
 
@@ -313,7 +312,7 @@ export default function Home() {
                   className="w-16 sm:w-14 bg-transparent text-sm text-foreground placeholder:text-muted-foreground border-0 outline-none p-1 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                   min="0"
                 />
-                <span className="text-muted-foreground text-xs">—</span>
+                <span className="text-muted-foreground text-xs">-</span>
                 <input
                   type="number"
                   value={maxFollowers}

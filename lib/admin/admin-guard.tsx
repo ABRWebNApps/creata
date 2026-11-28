@@ -33,7 +33,7 @@ export default function AdminGuard({ children }: { children: React.ReactNode }) 
           router.replace("/admin/login");
         }
       } catch {
-        setServerError("Network error — could not verify admin status.");
+        setServerError("Network error, could not verify admin status.");
       }
     };
 

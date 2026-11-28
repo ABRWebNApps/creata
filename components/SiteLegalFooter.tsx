@@ -4,7 +4,7 @@ import { SUPPORT_EMAIL } from "@/lib/legal";
 
 /* ── The single site footer ───────────────────────────────────────────────
  * Rendered once, globally, from app/layout.tsx. Do not add a second footer
- * to a page — that is how the legal links ended up duplicated. Add any new
+ * to a page, that is how the legal links ended up duplicated. Add any new
  * link to the relevant group below instead.
  * ---------------------------------------------------------------------- */
 
@@ -46,11 +46,11 @@ function Group({ title, children }: { title: string; children: React.ReactNode }
 
 export default function SiteLegalFooter() {
   return (
-    <footer className="border-t border-black/[0.06] mt-16">
-      <div className="max-w-[1180px] mx-auto px-5 sm:px-8 py-10">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+    <footer className="border-t border-black/[0.06] mt-16" suppressHydrationWarning>
+      <div className="max-w-[1180px] mx-auto px-5 sm:px-8 py-10" suppressHydrationWarning>
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4" suppressHydrationWarning>
           {/* Brand */}
-          <div className="sm:col-span-2 lg:col-span-1">
+          <div className="sm:col-span-2 lg:col-span-1" suppressHydrationWarning>
             <Link href="/" className="inline-flex items-center gap-2.5">
               <span className="w-7 h-7 bg-blue-600 rounded-lg flex items-center justify-center">
                 <svg
@@ -115,7 +115,7 @@ export default function SiteLegalFooter() {
           </Group>
         </div>
 
-        <div className="mt-10 border-t border-black/[0.06] pt-6">
+        <div className="mt-10 border-t border-black/[0.06] pt-6" suppressHydrationWarning>
           <p className="text-sm text-[var(--color-ink-soft)]">
             &copy; {new Date().getFullYear()} Creata. All rights reserved.
           </p>

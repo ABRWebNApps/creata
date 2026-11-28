@@ -74,7 +74,7 @@ function PricingContent() {
 
       const planConfig = PLAN_CONFIGS[planId];
       if (!planConfig || planConfig.priceUsd <= 0) {
-        alert("This plan is free — no payment needed.");
+        alert("This plan is free, no payment needed.");
         return;
       }
 
@@ -149,7 +149,7 @@ function PricingContent() {
     {
       id: "free" as Plan,
       emoji: "🎁", name: "Free",
-      tagline: "Get a taste — one free credit",
+      tagline: "Get a taste, one free credit",
       price: 0, creditsOnSubscribe: 1, maxLeadsPerSearch: 20,
       features: PLAN_CONFIGS.free.features,
       cta: currentPlan === "free" ? "Current plan" : "Get started",
@@ -174,7 +174,7 @@ function PricingContent() {
     {
       id: "premium" as Plan,
       emoji: "🔥", name: "Premium",
-      tagline: "Maximum power — unlimited potential",
+      tagline: "Maximum power, unlimited potential",
       price: PLAN_CONFIGS.premium.priceUsd, creditsOnSubscribe: 50, maxLeadsPerSearch: 40,
       features: PLAN_CONFIGS.premium.features,
       cta: currentPlan === "premium" ? "Current plan" : "Subscribe",
@@ -240,8 +240,8 @@ function PricingContent() {
           </div>
           <p className="text-xs text-gray-400 mt-2">
             {preferredCurrency === "NGN"
-              ? "Pay in Naira — recurring subscription via Paystack"
-              : "Pay in Dollars — one-time with auto-renewal tracking"}
+              ? "Pay in Naira, recurring subscription via Paystack"
+              : "Pay in Dollars, one-time with auto-renewal tracking"}
           </p>
         </div>
       </section>
@@ -294,7 +294,7 @@ function PricingContent() {
                     </div>
                   </div>
 
-                  {/* Price — shows selected currency */}
+                  {/* Price, shows selected currency */}
                   <div className="mb-5">
                     {plan.price === 0 ? (
                       <span className="text-3xl font-bold">Free</span>
@@ -362,7 +362,7 @@ function PricingContent() {
                         </span>
                       ) : (
                         <>
-                          Subscribe — {displayPrice}/mo
+                          Subscribe, {displayPrice}/mo
                           <Wallet className="w-4 h-4 inline ml-1.5 -mt-0.5" />
                         </>
                       )}
@@ -381,7 +381,7 @@ function PricingContent() {
           <Shield className="w-10 h-10 text-gray-300 mx-auto mb-4" />
           <h3 className="text-lg font-semibold mb-2">Secure, no lock-in</h3>
           <p className="text-sm text-gray-500 max-w-lg mx-auto leading-relaxed">
-            Paystack handles everything. Cancel anytime — your credits stay until you use &apos;em.
+            Paystack handles everything. Cancel anytime, your credits stay until you use &apos;em.
             NGN subscriptions auto-renew monthly. USD subscribers get reminders before each billing cycle.
           </p>
         </div>

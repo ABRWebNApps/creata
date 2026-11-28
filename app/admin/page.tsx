@@ -78,12 +78,12 @@ export default function AdminDashboardPage() {
 
   // ── Stat cards ────────────────────────────────────────────
   const cards = [
-    { label: "Total Users", value: stats?.total_users ?? "—", sub: `${stats?.total_paid_users ?? 0} paid`, icon: Users, color: "text-blue-600", bg: "bg-blue-100" },
-    { label: "Active Today", value: stats?.active_today ?? "—", sub: `${stats?.total_searches_today ?? 0} searches`, icon: Activity, color: "text-green-600", bg: "bg-green-100" },
-    { label: "Revenue", value: stats?.total_revenue != null ? formatCurrency(stats.total_revenue) : "—", sub: stats?.revenue_ngn ? formatNaira(stats.revenue_ngn) : "", icon: DollarSign, color: "text-amber-600", bg: "bg-amber-100" },
-    { label: "Active Subscriptions", value: stats?.active_subscriptions ?? "—", sub: `${stats?.usd_subscriptions ?? 0} USD · ${stats?.ngn_subscriptions ?? 0} NGN`, icon: CreditCard, color: "text-purple-600", bg: "bg-purple-100" },
-    { label: "Searches (30d)", value: stats?.total_searches_month ?? "—", sub: `$${(stats?.month_cost ?? 0).toFixed(2)} cost`, icon: Search, color: "text-indigo-600", bg: "bg-indigo-100" },
-    { label: "Cost Today", value: formatCurrency(stats?.today_cost ?? 0), sub: `@ $${stats?.avg_cost_per_search?.toFixed(3) ?? "—"}/search`, icon: Zap, color: "text-red-600", bg: "bg-red-100" },
+    { label: "Total Users", value: stats?.total_users ?? "-", sub: `${stats?.total_paid_users ?? 0} paid`, icon: Users, color: "text-blue-600", bg: "bg-blue-100" },
+    { label: "Active Today", value: stats?.active_today ?? "-", sub: `${stats?.total_searches_today ?? 0} searches`, icon: Activity, color: "text-green-600", bg: "bg-green-100" },
+    { label: "Revenue", value: stats?.total_revenue != null ? formatCurrency(stats.total_revenue) : "-", sub: stats?.revenue_ngn ? formatNaira(stats.revenue_ngn) : "", icon: DollarSign, color: "text-amber-600", bg: "bg-amber-100" },
+    { label: "Active Subscriptions", value: stats?.active_subscriptions ?? "-", sub: `${stats?.usd_subscriptions ?? 0} USD · ${stats?.ngn_subscriptions ?? 0} NGN`, icon: CreditCard, color: "text-purple-600", bg: "bg-purple-100" },
+    { label: "Searches (30d)", value: stats?.total_searches_month ?? "-", sub: `$${(stats?.month_cost ?? 0).toFixed(2)} cost`, icon: Search, color: "text-indigo-600", bg: "bg-indigo-100" },
+    { label: "Cost Today", value: formatCurrency(stats?.today_cost ?? 0), sub: `@ $${stats?.avg_cost_per_search?.toFixed(3) ?? "-"}/search`, icon: Zap, color: "text-red-600", bg: "bg-red-100" },
   ];
 
   // ── Daily search chart (last 7 days) ─────────────────────

@@ -90,111 +90,111 @@ function analyzePainPoints(bio: string | null): PainPoint[] {
   if (text.includes("market") || text.includes("brand") || text.includes("growth")) {
     const excerpt = extractPhrase(bio, ["market", "brand", "growth"]);
     points.push({
-      text: `Bio signals a focus on ${excerpt.length > 20 ? excerpt.toLowerCase().slice(0, 30) + '...' : 'brand/market growth'} — may need help differentiating in a crowded space`,
+      text: `Bio signals a focus on ${excerpt.length > 20 ? excerpt.toLowerCase().slice(0, 30) + '...' : 'brand/market growth'}, may need help differentiating in a crowded space`,
       severity: "high",
       category: "Growth",
       evidence: excerpt.length > 10 ? `Bio reads: "${excerpt}"` : "Bio signals brand/growth focus",
-      solution: "Position as a growth partner — offer audience expansion strategy, cross-platform repurposing, or viral campaign concepts"
+      solution: "Position as a growth partner, offer audience expansion strategy, cross-platform repurposing, or viral campaign concepts"
     });
   }
   if (text.includes("financ") || text.includes("invest") || text.includes("wealth") || text.includes("money")) {
     const excerpt = extractPhrase(bio, ["financ", "invest", "wealth", "money"]);
     points.push({
-      text: `Lead's content revolves around ${excerpt.length > 20 ? excerpt.toLowerCase().slice(0, 30) + '...' : 'finance/investing'} — likely needs trust-building partnerships`,
+      text: `Lead's content revolves around ${excerpt.length > 20 ? excerpt.toLowerCase().slice(0, 30) + '...' : 'finance/investing'}, likely needs trust-building partnerships`,
       severity: "high",
       category: "Finance",
       evidence: excerpt.length > 10 ? `Bio reads: "${excerpt}"` : "Bio signals finance/investing focus",
-      solution: "Approach with educational content partnerships — offer to create branded finance explainers or sponsored market analysis"
+      solution: "Approach with educational content partnerships, offer to create branded finance explainers or sponsored market analysis"
     });
   }
   if (text.includes("tech") || text.includes("startup") || text.includes("founder") || text.includes("saas")) {
     const excerpt = extractPhrase(bio, ["tech", "startup", "founder", "saas"]);
     points.push({
-      text: `Identified as ${excerpt.length > 10 ? excerpt.toLowerCase().slice(0, 25) + '...' : 'tech/startup'} — likely navigating customer acquisition and retention`,
+      text: `Identified as ${excerpt.length > 10 ? excerpt.toLowerCase().slice(0, 25) + '...' : 'tech/startup'}, likely navigating customer acquisition and retention`,
       severity: "high",
       category: "SaaS",
       evidence: excerpt.length > 10 ? `Bio reads: "${excerpt}"` : "Bio signals tech/startup focus",
-      solution: "Offer B2B lead gen or case study collabs — founders value proven ROI and tangible results over vanity metrics"
+      solution: "Offer B2B lead gen or case study collabs, founders value proven ROI and tangible results over vanity metrics"
     });
   }
   if (text.includes("health") || text.includes("wellness") || text.includes("fitness") || text.includes("nutrition")) {
     const excerpt = extractPhrase(bio, ["health", "wellness", "fitness", "nutrition"]);
     points.push({
-      text: `Content centers on ${excerpt.length > 15 ? excerpt.toLowerCase().slice(0, 25) + '...' : 'health/wellness'} — audience craves authority and trusted guidance`,
+      text: `Content centers on ${excerpt.length > 15 ? excerpt.toLowerCase().slice(0, 25) + '...' : 'health/wellness'}, audience craves authority and trusted guidance`,
       severity: "medium",
       category: "Health",
       evidence: excerpt.length > 10 ? `Bio reads: "${excerpt}"` : "Bio signals health/wellness focus",
-      solution: "Propose co-branded wellness challenges or science-backed content series — this audience craves authority and trust"
+      solution: "Propose co-branded wellness challenges or science-backed content series, this audience craves authority and trust"
     });
   }
   if (text.includes("career") || text.includes("job") || text.includes("hire") || text.includes("recruit")) {
     const excerpt = extractPhrase(bio, ["career", "job", "hire", "recruit"]);
     points.push({
-      text: `Bio suggests ${excerpt.length > 15 ? excerpt.toLowerCase().slice(0, 25) + '...' : 'career/hiring'} focus — may need better talent or career growth solutions`,
+      text: `Bio suggests ${excerpt.length > 15 ? excerpt.toLowerCase().slice(0, 25) + '...' : 'career/hiring'} focus, may need better talent or career growth solutions`,
       severity: "medium",
       category: "Career",
       evidence: excerpt.length > 10 ? `Bio reads: "${excerpt}"` : "Bio signals career/hiring focus",
-      solution: "Pitch as a career development resource — resume tools, interview prep sponsorships, or hiring platform integrations"
+      solution: "Pitch as a career development resource, resume tools, interview prep sponsorships, or hiring platform integrations"
     });
   }
   if (text.includes("content") || text.includes("social") || text.includes("influencer")) {
     const excerpt = extractPhrase(bio, ["content", "social", "influencer"]);
     points.push({
-      text: `Bio positions them as ${excerpt.length > 20 ? excerpt.toLowerCase().slice(0, 25) + '...' : 'content creator/influencer'} — may face content fatigue and standing out challenges`,
+      text: `Bio positions them as ${excerpt.length > 20 ? excerpt.toLowerCase().slice(0, 25) + '...' : 'content creator/influencer'}, may face content fatigue and standing out challenges`,
       severity: "medium",
       category: "Content",
       evidence: excerpt.length > 10 ? `Bio reads: "${excerpt}"` : "Bio signals content/influencer focus",
-      solution: "Offer fresh content formats or series concepts — provide production value, unique angles, or data-driven storytelling"
+      solution: "Offer fresh content formats or series concepts, provide production value, unique angles, or data-driven storytelling"
     });
   }
   if (text.includes("coach") || text.includes("consult") || text.includes("mentor")) {
     const excerpt = extractPhrase(bio, ["coach", "consult", "mentor"]);
     points.push({
-      text: `Bio identifies as ${excerpt.length > 15 ? excerpt.toLowerCase().slice(0, 25) + '...' : 'coach/consultant'} — likely struggles converting audience into paying clients`,
+      text: `Bio identifies as ${excerpt.length > 15 ? excerpt.toLowerCase().slice(0, 25) + '...' : 'coach/consultant'}, likely struggles converting audience into paying clients`,
       severity: "high",
       category: "Monetization",
       evidence: excerpt.length > 10 ? `Bio reads: "${excerpt}"` : "Bio signals coach/consultant focus",
-      solution: "Propose funnel-building partnerships — lead magnets, paid webinar collabs, or affiliate-driven course launches"
+      solution: "Propose funnel-building partnerships, lead magnets, paid webinar collabs, or affiliate-driven course launches"
     });
   }
   if (text.includes("b2b") || text.includes("enterprise") || text.includes("ceo")) {
     const excerpt = extractPhrase(bio, ["b2b", "enterprise", "ceo"]);
     points.push({
-      text: `Bio indicates ${excerpt.length > 15 ? excerpt.toLowerCase().slice(0, 25) + '...' : 'B2B/enterprise'} — lead generation and deal closure is likely the pain point`,
+      text: `Bio indicates ${excerpt.length > 15 ? excerpt.toLowerCase().slice(0, 25) + '...' : 'B2B/enterprise'}, lead generation and deal closure is likely the pain point`,
       severity: "high",
       category: "B2B",
       evidence: excerpt.length > 10 ? `Bio reads: "${excerpt}"` : "Bio signals B2B/enterprise focus",
-      solution: "Offer account-based marketing support or LinkedIn thought leadership ghosting — B2B plays value trust over reach"
+      solution: "Offer account-based marketing support or LinkedIn thought leadership ghosting, B2B plays value trust over reach"
     });
   }
   if (text.includes("product") || text.includes("ecommerc") || text.includes("shop") || text.includes("store")) {
     const excerpt = extractPhrase(bio, ["product", "ecommerc", "shop", "store"]);
     points.push({
-      text: `Bio centers on ${excerpt.length > 15 ? excerpt.toLowerCase().slice(0, 25) + '...' : 'products/e-commerce'} — customer acquisition and conversion optimization is key`,
+      text: `Bio centers on ${excerpt.length > 15 ? excerpt.toLowerCase().slice(0, 25) + '...' : 'products/e-commerce'}, customer acquisition and conversion optimization is key`,
       severity: "medium",
       category: "E-commerce",
       evidence: excerpt.length > 10 ? `Bio reads: "${excerpt}"` : "Bio signals e-commerce/product focus",
-      solution: "Propose UGC campaigns or affiliate partnerships — product-based creators need reliable traffic and conversion lift"
+      solution: "Propose UGC campaigns or affiliate partnerships, product-based creators need reliable traffic and conversion lift"
     });
   }
   if (text.includes("art") || text.includes("creator") || text.includes("musician") || text.includes("design")) {
     const excerpt = extractPhrase(bio, ["art", "creator", "musician", "design"]);
     points.push({
-      text: `Bio presents them as ${excerpt.length > 20 ? excerpt.toLowerCase().slice(0, 25) + '...' : 'creative/artist'} — monetizing creative work sustainably is the challenge`,
+      text: `Bio presents them as ${excerpt.length > 20 ? excerpt.toLowerCase().slice(0, 25) + '...' : 'creative/artist'}, monetizing creative work sustainably is the challenge`,
       severity: "high",
       category: "Creative",
       evidence: excerpt.length > 10 ? `Bio reads: "${excerpt}"` : "Bio signals creative/artistic focus",
-      solution: "Offer platform partnerships or sponsored commissions — creatives value brand deals that respect their artistic integrity"
+      solution: "Offer platform partnerships or sponsored commissions, creatives value brand deals that respect their artistic integrity"
     });
   }
   if (text.includes("agency") || text.includes("client") || text.includes("freelanc")) {
     const excerpt = extractPhrase(bio, ["agency", "client", "freelanc"]);
     points.push({
-      text: `Bio describes ${excerpt.length > 15 ? excerpt.toLowerCase().slice(0, 25) + '...' : 'agency/freelance'} — inconsistent client pipeline is the recurring pain`,
+      text: `Bio describes ${excerpt.length > 15 ? excerpt.toLowerCase().slice(0, 25) + '...' : 'agency/freelance'}, inconsistent client pipeline is the recurring pain`,
       severity: "medium",
       category: "Agency",
       evidence: excerpt.length > 10 ? `Bio reads: "${excerpt}"` : "Bio signals agency/freelance focus",
-      solution: "Propose referral partnerships or co-marketing — agencies need predictable lead flow and value cross-referrals"
+      solution: "Propose referral partnerships or co-marketing, agencies need predictable lead flow and value cross-referrals"
     });
   }
 
@@ -203,21 +203,21 @@ function analyzePainPoints(bio: string | null): PainPoint[] {
     const firstPhrase = bio.split(/[.!\n]/).map(s => s.trim()).filter(Boolean)[0] || '';
     points.push({
       text: firstPhrase
-        ? `Bio opens with "${firstPhrase.slice(0, 50)}" — audience growth strategy may need refreshing`
-        : "Audience growth has plateaued — needs fresh strategies",
+        ? `Bio opens with "${firstPhrase.slice(0, 50)}", audience growth strategy may need refreshing`
+        : "Audience growth has plateaued, needs fresh strategies",
       severity: "medium",
       category: "Growth",
       evidence: firstPhrase ? `Primary bio statement: "${firstPhrase.slice(0, 60)}"` : "Inferred from profile context",
-      solution: "Offer audience analysis with actionable growth tactics — provide data-backed recommendations tailored to their niche"
+      solution: "Offer audience analysis with actionable growth tactics, provide data-backed recommendations tailored to their niche"
     });
     points.push({
       text: firstPhrase
         ? `Based on bio focus "${firstPhrase.slice(0, 35)}...", likely time-poor for partnership development`
-        : "Time management — too busy creating content to focus on partnerships",
+        : "Time management, too busy creating content to focus on partnerships",
       severity: "low",
       category: "Operations",
       evidence: firstPhrase ? `Inferred from bio opening: "${firstPhrase.slice(0, 50)}"` : "Inferred from profile context",
-      solution: "Present as a done-for-you partnership solution — handle the collab logistics so they can focus on content"
+      solution: "Present as a done-for-you partnership solution, handle the collab logistics so they can focus on content"
     });
   }
 
@@ -640,7 +640,7 @@ export default function LeadProfilePage({
                     <span>{lead.is_tracked ? "Engaged" : "Engage"}</span>
                   </button>
 
-                  {/* Enrich Button — gated behind pro/premium */}
+                  {/* Enrich Button, gated behind pro/premium */}
                                     <button
                                       onClick={() => {
                                         if (!subscription?.canEnrich) {
@@ -717,7 +717,7 @@ export default function LeadProfilePage({
               </div>
             </div>
 
-            {/* Bio — enriched with structured analysis */}
+            {/* Bio, enriched with structured analysis */}
                         {lead.bio && (() => {
                           const enriched = enrichBio(lead.bio);
                           return (
@@ -779,7 +779,7 @@ export default function LeadProfilePage({
                                                                         Scanning social profiles, search engines & public sources
                                                                       </p>
                                                                       <p className="text-xs text-gray-400 animate-pulse">
-                                                                        This may take a moment — scraping for authentic contact information...
+                                                                        This may take a moment, scraping for authentic contact information...
                                                                       </p>
                                                                     </div>
                                                                   </div>
@@ -1040,7 +1040,7 @@ export default function LeadProfilePage({
           </div>
         </div>
 
-                {/* Pain Points — structured analysis of this lead's needs */}
+                {/* Pain Points, structured analysis of this lead's needs */}
                                 {(lead.pain_points != null && lead.pain_points.length > 0 || lead.bio) && (
                                   <div className="bg-white/40 backdrop-blur-xl rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-white/20 shadow-lg mb-4 sm:mb-6 transition-colors duration-300">
                                     <h2 className="text-lg sm:text-xl font-bold text-gray-900 mb-3 sm:mb-4 flex items-center space-x-2">
@@ -1277,7 +1277,7 @@ export default function LeadProfilePage({
                     </div>
 
                     {/* Notes Section */}
-        {/* Notes Section — CRM-style */}
+        {/* Notes Section, CRM-style */}
         <div className="bg-white/40 backdrop-blur-xl rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-white/20 shadow-lg transition-colors duration-300">
                   <div className="flex items-center justify-between mb-4">
                     <h2 className="text-lg sm:text-xl font-bold text-gray-900 flex items-center gap-2">
@@ -1367,7 +1367,7 @@ export default function LeadProfilePage({
                   )}
                 </div>
 
-                      {/* Upgrade Dialog — shown when free/basic users attempt a gated feature */}
+                      {/* Upgrade Dialog, shown when free/basic users attempt a gated feature */}
                       <Dialog open={showUpgradeDialog} onOpenChange={setShowUpgradeDialog}>
                         <DialogContent>
                           <DialogHeader>

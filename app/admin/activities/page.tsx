@@ -172,7 +172,7 @@ export default function AdminActivitiesPage() {
                     Activity Logs
                   </h1>
                   <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-                    Monitor system activity — auto-refreshes every 30s
+                    Monitor system activity, auto-refreshes every 30s
                   </p>
                 </div>
                 <button
@@ -270,7 +270,7 @@ export default function AdminActivitiesPage() {
                               <td className="px-5 py-4 whitespace-nowrap text-gray-500 dark:text-gray-400 text-xs font-mono">
                                 {log.timestamp
                                   ? new Date(log.timestamp).toLocaleString()
-                                  : "—"}
+                                  : "-"}
                               </td>
                               <td className="px-5 py-4 font-medium">{log.email}</td>
                               <td className="px-5 py-4">
@@ -284,11 +284,11 @@ export default function AdminActivitiesPage() {
                                     {JSON.stringify(log.details, null, 2)}
                                   </pre>
                                 ) : (
-                                  <span className="text-gray-400">—</span>
+                                  <span className="text-gray-400">-</span>
                                 )}
                               </td>
                               <td className="px-5 py-4 text-xs font-mono text-gray-500 dark:text-gray-400">
-                                {log.ip || "—"}
+                                {log.ip || "-"}
                               </td>
                             </tr>
                           ))

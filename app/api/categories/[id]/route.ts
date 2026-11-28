@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { isVerified, UNVERIFIED_RESPONSE } from "@/lib/require-verified";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
@@ -18,7 +19,7 @@ function getAdminClient() {
   });
 }
 
-// GET /api/categories/[id] — get leads in a category
+// GET /api/categories/[id], get leads in a category
 export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
@@ -30,6 +31,7 @@ export async function GET(
 
     const { data: { user }, error: userError } = await getAuthUser(token);
     if (userError || !user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!isVerified(user)) return NextResponse.json(UNVERIFIED_RESPONSE, { status: 403 });
 
     const admin = getAdminClient();
 
@@ -66,7 +68,7 @@ export async function GET(
   }
 }
 
-// DELETE /api/categories/[id] — delete category (leads uncategorized, not deleted)
+// DELETE /api/categories/[id], delete category (leads uncategorized, not deleted)
 export async function DELETE(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
@@ -78,6 +80,7 @@ export async function DELETE(
 
     const { data: { user }, error: userError } = await getAuthUser(token);
     if (userError || !user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!isVerified(user)) return NextResponse.json(UNVERIFIED_RESPONSE, { status: 403 });
 
     const admin = getAdminClient();
 

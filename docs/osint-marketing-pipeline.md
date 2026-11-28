@@ -3,8 +3,8 @@
 ## The Vision: From Social Handle to Full Contact Profile
 
 Creata finds leads on social media. The OSINT layer turns every lead into a
-complete sales-ready profile — cross-platform accounts, email, phone, business
-connections, and public footprint — all with **zero paid API keys**.
+complete sales-ready profile, cross-platform accounts, email, phone, business
+connections, and public footprint, all with **zero paid API keys**.
 
 ---
 
@@ -21,13 +21,13 @@ Creata's use case is **name-to-profile**:
 ```
 
 theHarvester can't do this efficiently. Wrong tool for step 1. But it has a
-place **after** Sherlock finds the domain — see Section 2 below.
+place **after** Sherlock finds the domain, see Section 2 below.
 
 ---
 
 ## Recommended Stack (100% Free & Open Source)
 
-### 1. Sherlock — The Core Engine
+### 1. Sherlock, The Core Engine
 
 **What it does:** Takes one username/handle and checks 400+ platforms for
 matching accounts.
@@ -36,7 +36,7 @@ matching accounts.
 |---------|--------|
 | Repo | https://github.com/sherlock-project/sherlock |
 | Install | `pip install sherlock` |
-| API keys | None — zero cost |
+| API keys | None, zero cost |
 | Speed | ~10 seconds per username |
 | Platforms | LinkedIn, Twitter/X, GitHub, Reddit, YouTube, Patreon, Telegram, Snapchat, Pinterest, Medium, Dev.to, Twitch, Tumblr, WordPress, and 400+ more |
 
@@ -60,7 +60,7 @@ matching accounts.
 After Sherlock finds their LinkedIn/website/domain, extract the email.
 All tools below are **free and open source**.
 
-#### A. theHarvester — Domain → Email
+#### A. theHarvester, Domain → Email
 
 Only useful **after** Sherlock found their domain.
 
@@ -77,7 +77,7 @@ Returns: `jane@janedoe.com, support@janedoe.com`
 | Cost | Free |
 | Use case | Sherlock found janedoe.com → theHarvester extracts @janedoe.com emails |
 
-#### B. Google Dorking — Name/Handle → Email
+#### B. Google Dorking, Name/Handle → Email
 
 No API key. Scriptable with `googlesearch-python`:
 
@@ -102,7 +102,7 @@ for q in queries:
 | Cost | Free (add user-agent rotation for volume) |
 | Use case | Finds emails on public portfolios, business listings, forums, LinkedIn |
 
-#### C. GitHub Commit Search — Email in Git History
+#### C. GitHub Commit Search, Email in Git History
 
 People paste emails in commits. Free via GitHub API:
 
@@ -120,7 +120,7 @@ curl -s "https://api.github.com/users/janedoe"
 | Cost | Free with free GitHub token |
 | Use case | Finds verified email associated with GitHub commits/profile |
 
-#### D. Regex Page Scrape — The Universal Fallback
+#### D. Regex Page Scrape, The Universal Fallback
 
 If everything above misses, scrape any page Sherlock found:
 
@@ -141,7 +141,7 @@ emails = set(re.findall(
 
 ---
 
-### 3. Holehe — Email Service Discovery
+### 3. Holehe, Email Service Discovery
 
 **What it does:** Tells you which services an email is registered on.
 
@@ -154,7 +154,7 @@ emails = set(re.findall(
 
 ---
 
-### 4. Google Dorking — Deep Web Recon (Phone + Public Mentions)
+### 4. Google Dorking, Deep Web Recon (Phone + Public Mentions)
 
 **Patterns:**
 ```
@@ -171,7 +171,7 @@ intext:"jane_doe_art" phone OR address
 
 ---
 
-### 5. WHOIS Lookup — Domain Owner Identity
+### 5. WHOIS Lookup, Domain Owner Identity
 
 Free alternatives to Whoxy:
 
@@ -268,7 +268,7 @@ python -c "import whois; print(whois.whois('janedoe.com'))"
 
 ## Implementation Plan
 
-### Phase 1 — Quick Win (1-2 days)
+### Phase 1, Quick Win (1-2 days)
 
 Add an "Enrich Lead" button to the leads detail page:
 
@@ -284,7 +284,7 @@ Add an "Enrich Lead" button to the leads detail page:
    - Found emails shown in a list if discovered
 4. Cost: Zero (no API keys)
 
-### Phase 2 — Production Pipeline (3-5 days)
+### Phase 2, Production Pipeline (3-5 days)
 
 ```
 1. Creata saves handle to `leads` table
@@ -372,7 +372,7 @@ CREATE TABLE lead_osint_data (
 ## Why This Makes Creata an OSINT Marketing Weapon
 
 Most lead gen tools stop at "here's a list of handles." This pipeline turns
-Creata into a **sales intelligence engine** — with **zero monthly cost**:
+Creata into a **sales intelligence engine**, with **zero monthly cost**:
 
 - A **real estate agent** searching for "buying first home" on TikTok →
   Sherlock finds their Twitter → theHarvester on their website → email found
@@ -385,4 +385,4 @@ Creata into a **sales intelligence engine** — with **zero monthly cost**:
 
 **Before:** One TikTok handle.
 **After:** Email, phone, LinkedIn, Twitter, company, domain, and 5+ platform
-profiles — ready for a sales call. **All free.**
+profiles, ready for a sales call. **All free.**

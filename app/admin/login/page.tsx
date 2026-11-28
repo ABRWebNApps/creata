@@ -33,7 +33,7 @@ export default function AdminLoginPage() {
           const body = await res.json().catch(() => ({}));
           msg = body?.error || "Admin check failed (server error)";
         }
-        // Not an admin — sign them back out
+        // Not an admin, sign them back out
         await supabase.auth.signOut();
         throw new Error(msg);
       }

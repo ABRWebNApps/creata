@@ -1,6 +1,6 @@
-/* ── OSINT Engine Configuration — browser-free, Vercel-compatible ── */
+/* ── OSINT Engine Configuration, browser-free, Vercel-compatible ── */
 
-/** Random user agent pool — rotated per request to avoid detection */
+/** Random user agent pool, rotated per request to avoid detection */
 export const USER_AGENTS = [
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36",
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
@@ -16,7 +16,7 @@ export function randomUserAgent(): string {
   return USER_AGENTS[Math.floor(Math.random() * USER_AGENTS.length)];
 }
 
-/** Timeout for individual search engine calls (ms) — shorter for Vercel */
+/** Timeout for individual search engine calls (ms), shorter for Vercel */
 export const PER_ENGINE_TIMEOUT = 8_000;
 
 /** Timeout for HTTP fetch requests on crawl (ms) */
@@ -52,7 +52,7 @@ export const CROSS_PLATFORM_CONFIDENCE = 30;
 /** Retry count for crawlPage when fetch fails */
 export const CRAWL_RETRY_COUNT = 3;
 
-/** Retry delay base (ms) — exponential backoff: 1000, 2000, 4000 */
+/** Retry delay base (ms), exponential backoff: 1000, 2000, 4000 */
 export const CRAWL_RETRY_DELAY_MS = 1000;
 
 /** Google search base URL */
@@ -61,7 +61,7 @@ export const GOOGLE_SEARCH_URL = "https://www.google.com/search";
 /** Bing search base URL */
 export const BING_SEARCH_URL = "https://www.bing.com/search";
 
-/** Firecrawl API key from environment — null if not set */
+/** Firecrawl API key from environment, null if not set */
 export function getFirecrawlApiKey(): string | null {
   return process.env.FIRECRAWL_API_KEY || null;
 }

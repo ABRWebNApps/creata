@@ -5,9 +5,9 @@ import { isDemand } from "@/lib/intent";
 import { analyzeBrandProblems, type BrandInput } from "@/lib/problem-analysis";
 
 /**
- * expandQueryTerms — expands a raw user query into multiple related search terms
+ * expandQueryTerms, expands a raw user query into multiple related search terms
  * for Tab B (pain-point/intent search). Uses pattern-based expansion, not LLM calls.
- * Tab A (leads) should NOT use this — it stays literal/categorical.
+ * Tab A (leads) should NOT use this, it stays literal/categorical.
  *
  * Strategy: expand by generating variant forms of the query:
  * - Problem variants: "[topic] problem", "[topic] help", etc.
@@ -38,7 +38,7 @@ export function expandQueryTerms(query: string, tier: string): string[] {
     }
   }
 
-  // Step 2: Clean the query — strip intent prefixes for cleaner expansion
+  // Step 2: Clean the query, strip intent prefixes for cleaner expansion
   const intentPrefixes = /^(how (do |can |to )|what (is |are |does )|where (can |do )|when (should |can )|why (is |do ))(i |you |one |we |they )?/i;
   const cleanQuery = q.replace(intentPrefixes, '').trim() || q;
 
@@ -111,7 +111,7 @@ export function isHighValueLead(
     }
   }
 
-  // Stage 2: SIGNAL quality — when we have the matched text, it must be a real
+  // Stage 2: SIGNAL quality, when we have the matched text, it must be a real
   // DEMAND for what we sell (asking/buying marker + product term), not a
   // generic post that merely contains the keyword. This is the whole point:
   // "how do i buy detol soap" counts, "detol soap is nice" does not.

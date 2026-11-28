@@ -335,9 +335,9 @@ export default function AdminUsersPage() {
                               </td>
                               <td className="px-5 py-4">{user.credits}</td>
                               <td className="px-5 py-4">{user.search_count}</td>
-                              <td className="px-5 py-4">{user.country_code ?? "—"}</td>
-                              <td className="px-5 py-4">{user.currency ?? "—"}</td>
-                              <td className="px-5 py-4">{user.signup_date ? new Date(user.signup_date).toLocaleDateString() : "—"}</td>
+                              <td className="px-5 py-4">{user.country_code ?? "-"}</td>
+                              <td className="px-5 py-4">{user.currency ?? "-"}</td>
+                              <td className="px-5 py-4">{user.signup_date ? new Date(user.signup_date).toLocaleDateString() : "-"}</td>
                               <td className="px-5 py-4">
                                 <span
                                   className={`inline-flex items-center gap-1 px-2.5 py-0.5 text-xs font-semibold rounded-full ${statusBadge.classes}`}

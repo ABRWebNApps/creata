@@ -112,7 +112,7 @@ function saveLocalSubscription(sub: UserSubscription) {
     localStorage.setItem(LS_KEYS.totalPurchased, String(sub.totalPurchased));
     localStorage.setItem(LS_KEYS.subscriptionEnd, sub.subscriptionEnd ?? "");
   } catch {
-    // localStorage may be unavailable in SSR / private mode — silently skip
+    // localStorage may be unavailable in SSR / private mode, silently skip
   }
 }
 
@@ -170,7 +170,7 @@ export function SubscriptionProvider({
     if (showLoading) setLoading(true);
 
     try {
-      // 1. If no user — fall back to cached or free
+      // 1. If no user, fall back to cached or free
       if (!user) {
         const cached = loadLocalSubscription();
         if (cached) {
@@ -249,7 +249,7 @@ export function SubscriptionProvider({
         setSubscription(sub);
         saveLocalSubscription(sub);
       } else {
-        // No row in DB — user is on the free plan
+        // No row in DB, user is on the free plan
         const free = {
           ...getFreeSubscription(user.email ?? null),
           totalPurchased: 0,
@@ -270,13 +270,13 @@ export function SubscriptionProvider({
     setLoading(false);
   }, [user]);
 
-  // Initial mount — show loading indicator
+  // Initial mount, show loading indicator
   useEffect(() => {
     loadSubscription(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // User changes — background refresh, no loading indicator.
+  // User changes, background refresh, no loading indicator.
   const prevUserId = useRef<string | undefined>(undefined);
   useEffect(() => {
     const id = user?.id;
@@ -307,7 +307,7 @@ export function SubscriptionProvider({
     setSubscription(updated);
     saveLocalSubscription(updated);
 
-    // Persist to Supabase — MUST succeed to prevent credit refresh exploit
+    // Persist to Supabase, MUST succeed to prevent credit refresh exploit
     if (user) {
       try {
         const { error } = await supabase

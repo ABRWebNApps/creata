@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { isVerified, UNVERIFIED_RESPONSE } from "@/lib/require-verified";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
@@ -18,7 +19,7 @@ function getAdminClient() {
   });
 }
 
-// GET /api/categories — list user's categories with lead counts
+// GET /api/categories, list user's categories with lead counts
 export async function GET(request: NextRequest) {
   try {
     const token = (request.headers.get("authorization") || "").replace("Bearer ", "").trim();
@@ -26,6 +27,7 @@ export async function GET(request: NextRequest) {
 
     const { data: { user }, error: userError } = await getAuthUser(token);
     if (userError || !user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!isVerified(user)) return NextResponse.json(UNVERIFIED_RESPONSE, { status: 403 });
 
     const admin = getAdminClient();
 
@@ -71,7 +73,7 @@ export async function GET(request: NextRequest) {
   }
 }
 
-// POST /api/categories — create new category
+// POST /api/categories, create new category
 export async function POST(request: NextRequest) {
   try {
     const token = (request.headers.get("authorization") || "").replace("Bearer ", "").trim();
@@ -79,6 +81,7 @@ export async function POST(request: NextRequest) {
 
     const { data: { user }, error: userError } = await getAuthUser(token);
     if (userError || !user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!isVerified(user)) return NextResponse.json(UNVERIFIED_RESPONSE, { status: 403 });
 
     const { name, description } = await request.json();
 
@@ -109,7 +112,7 @@ export async function POST(request: NextRequest) {
   }
 }
 
-// PUT /api/categories — assign category to leads (bulk)
+// PUT /api/categories, assign category to leads (bulk)
 export async function PUT(request: NextRequest) {
   try {
     const token = (request.headers.get("authorization") || "").replace("Bearer ", "").trim();
@@ -117,6 +120,7 @@ export async function PUT(request: NextRequest) {
 
     const { data: { user }, error: userError } = await getAuthUser(token);
     if (userError || !user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!isVerified(user)) return NextResponse.json(UNVERIFIED_RESPONSE, { status: 403 });
 
     const { lead_ids, category_id } = await request.json();
 
@@ -152,7 +156,7 @@ export async function PUT(request: NextRequest) {
   }
 }
 
-// PATCH /api/categories — update category name/description
+// PATCH /api/categories, update category name/description
 export async function PATCH(request: NextRequest) {
   try {
     const token = (request.headers.get("authorization") || "").replace("Bearer ", "").trim();
@@ -160,6 +164,7 @@ export async function PATCH(request: NextRequest) {
 
     const { data: { user }, error: userError } = await getAuthUser(token);
     if (userError || !user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!isVerified(user)) return NextResponse.json(UNVERIFIED_RESPONSE, { status: 403 });
 
     const { category_id, name, description } = await request.json();
     if (!category_id) return NextResponse.json({ error: "category_id is required" }, { status: 400 });

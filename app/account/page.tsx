@@ -220,7 +220,7 @@ export default function AccountPage() {
                   <div key={sub.id} className="bg-gray-50 rounded-xl p-5 border border-gray-100">
                     <div className="flex items-center justify-between">
                       <div>
-                        <p className="font-semibold capitalize">{sub.plan} — {sub.currency}</p>
+                        <p className="font-semibold capitalize">{sub.plan}, {sub.currency}</p>
                         <p className="text-xs text-gray-500 mt-0.5">
                           {sub.paystack_subscription_code ? "Auto-renews monthly via Paystack" : "Manual USD billing"}
                         </p>

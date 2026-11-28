@@ -6,11 +6,12 @@ import GlobalBackground from "@/components/GlobalBackground";
 import Nav from "@/components/Nav";
 import CookieConsent from "@/components/CookieConsent";
 import SiteLegalFooter from "@/components/SiteLegalFooter";
+import SocialProofPopup from "@/components/SocialProofPopup";
 
 export const metadata: Metadata = {
-  title: "Creata — Lead & Customer Acquisition Platform | Find Buyers With Buying Intent",
+  title: "YOUR AGENTIC SALESFORCE | Creata",
   description:
-    "Creata is a lead and customer acquisition platform that searches TikTok, Instagram, X, LinkedIn and Facebook by what people are actually saying — a complaint, a question, a caption — and surfaces the buying intent, plus pain point analysis that tells you exactly what to say next.",
+    "Creata is a lead and customer acquisition platform that searches TikTok, Instagram, X, LinkedIn and Facebook by what people are actually saying, a complaint, a question, a caption, and surfaces the buying intent, plus pain point analysis that tells you exactly what to say next.",
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Creata — Lead & Customer Acquisition Platform",
+    title: "YOUR AGENTIC SALESFORCE | Creata",
     description:
       "Search social platforms by intent, not follower count. Find real people who just told the internet they need what you sell, with pain point analysis and an AI-suggested opening line.",
     url: "https://creata.tech",
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Creata — Lead & Customer Acquisition Platform",
+    title: "YOUR AGENTIC SALESFORCE | Creata",
     description:
       "Search social platforms by intent, not follower count. Find real people who just told the internet they need what you sell, with pain point analysis and an AI-suggested opening line.",
   },
@@ -45,6 +46,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Runs before paint: dark mode with no flash. External by design, the
+            production CSP only allows script-src 'self'. */}
+        <script src="/theme-init.js" />
+      </head>
       <body className="font-body antialiased" suppressHydrationWarning>
         <AuthProvider>
           <SubscriptionProvider>
@@ -53,6 +59,7 @@ export default function RootLayout({
               {children}
               <SiteLegalFooter />
               <CookieConsent />
+              <SocialProofPopup />
             </GlobalBackground>
           </SubscriptionProvider>
         </AuthProvider>

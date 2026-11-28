@@ -58,6 +58,20 @@ export default function LandingPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
             {/* Left: staggered headline */}
             <div>
+              <div
+                className="animate-slide-up inline-flex items-center gap-2.5 mb-3 sm:mb-5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full border border-blue-600/20 bg-blue-600/5"
+                style={{ animationDelay: "0s" }}
+              >
+                <span className="analytics-bars text-blue-600" aria-hidden="true">
+                  <span style={{ animationDelay: "0s" }} />
+                  <span style={{ animationDelay: "0.25s" }} />
+                  <span style={{ animationDelay: "0.5s" }} />
+                  <span style={{ animationDelay: "0.15s" }} />
+                </span>
+                <span className="text-sm sm:text-lg lg:text-xl font-bold tracking-[0.14em] uppercase text-blue-600 font-body">
+                  Your Agentic Salesforce
+                </span>
+              </div>
               <h1 className="text-2xl sm:text-4xl lg:text-5xl font-display font-bold tracking-tight leading-[1.1] text-[var(--color-ink)]">
                 <span className="block animate-slide-up" style={{ animationDelay: "0.1s" }}>
                   Most tools find profiles.
@@ -81,7 +95,7 @@ export default function LandingPage() {
                 className="text-xs sm:text-base lg:text-lg text-[var(--color-ink-soft)] leading-relaxed mt-3 sm:mt-6 max-w-lg animate-fade-in"
                 style={{ animationDelay: "0.7s" }}
               >
-                Creata is a <strong>Lead &amp; Customer Acquisition Platform</strong>. Search TikTok, Instagram, X, LinkedIn and Facebook by what people are actually saying — a complaint, a question, a caption — and get the buying signal plus the pain point analysis that tells you what to say next.
+                Creata is a <strong>Lead &amp; Customer Acquisition Platform</strong>. Search TikTok, Instagram, X, LinkedIn and Facebook by what people are actually saying, a complaint, a question, a caption, and get the buying signal plus the pain point analysis that tells you what to say next.
               </p>
 
               <div

@@ -1,9 +1,9 @@
-/* ── Dropleads provider — Tier-2b (opt-in, off by default) ───────────────
+/* ── Dropleads provider, Tier-2b (opt-in, off by default) ───────────────
  * Docs: https://dropleads.readme.io  (base https://prime.dropleads.io)
  * Header: X-API-Key. The /enrich route reveals an email (charged).
  *
  * STATUS: OFF unless DROPLEADS_ENABLE=1. The request payload for /enrich
- * must be confirmed against the live OpenAPI before enabling — the search
+ * must be confirmed against the live OpenAPI before enabling, the search
  * and count routes are known to hang (curl exit 000), so we only ever call
  * /enrich, and only with an identity we already hold (never a /search).
  *

@@ -1,4 +1,4 @@
-/* ── Query engine — brief → spec → ASK queries ───────────────────────────
+/* ── Query engine, brief → spec → ASK queries ───────────────────────────
  * The old Tab B appended "problem / tips / solution" to the user's words,
  * which is a SOLUTION-query generator. This decodes the brief into a spec and
  * emits only ASKING queries, in many forms of the same niche.
@@ -28,7 +28,7 @@ const REGIONS: Record<string, string> = {
   netherlands: "Netherlands", ireland: "Ireland", kenya: "Kenya",
 };
 
-/** Problem verbs per niche — the "split the same niche into many questions" map. */
+/** Problem verbs per niche, the "split the same niche into many questions" map. */
 const PROBLEM_VERBS: Record<string, string[]> = {
   "digital marketing": ["grow my business", "get more followers", "get more clients", "get leads", "scale my business", "run ads that work", "build a funnel", "get more traffic"],
   marketing: ["grow my business", "get more customers", "get leads", "scale", "run ads", "get more traffic"],
@@ -66,8 +66,8 @@ function extractVerticals(input: string): string[] {
 }
 
 /**
- * Decode ANY input — a short niche ("digital marketing") or a long brief
- * (the electronics paragraph) — into the same spec shape. Verbosity, audience
+ * Decode ANY input, a short niche ("digital marketing") or a long brief
+ * (the electronics paragraph), into the same spec shape. Verbosity, audience
  * framing and region sentences are DISCARDED; they never reach a platform.
  */
 export function decodeBrief(input: string, tier?: string | null): QuerySpec {
@@ -127,7 +127,7 @@ const PURCHASE_FORMS: ((v: string) => string)[] = [
   (v) => `i need help choosing a ${v}`,
 ];
 
-/** ASK queries only. Never tips/guide/how-to-sell — the user wants askers. */
+/** ASK queries only. Never tips/guide/how-to-sell, the user wants askers. */
 export function buildAskQueries(spec: QuerySpec, cap = 8): string[] {
   const out: string[] = [];
   const niches = spec.verticals;
@@ -164,7 +164,7 @@ export function buildAskQueries(spec: QuerySpec, cap = 8): string[] {
   return final.map((s) => (loc && !s.toLowerCase().includes(loc.toLowerCase()) ? `${s} ${loc}` : s));
 }
 
-/** The nouns the demand gate matches on — verticals + verbs, never the question words. */
+/** The nouns the demand gate matches on, verticals + verbs, never the question words. */
 export function specProductTerms(spec: QuerySpec): string[] {
   const words: string[] = [];
   for (const v of spec.verticals) {

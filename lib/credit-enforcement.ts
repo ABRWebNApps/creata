@@ -103,7 +103,7 @@ export async function checkAndDeductCredits(
         created_at: new Date().toISOString(),
       });
   } catch {
-    // silent — audit logging is best-effort
+    // silent, audit logging is best-effort
   }
 
   return {

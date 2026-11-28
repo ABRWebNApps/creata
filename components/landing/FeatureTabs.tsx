@@ -7,7 +7,7 @@ const TABS = [
     id: "intent",
     label: "Search by intent",
     headline: "Type what your buyer would say. We find them.",
-    body: "Describe the problem your customer has — not the profile you want. 'tired of manual invoicing' returns people who just posted exactly that, across five platforms at once.",
+    body: "Describe the problem your customer has, not the profile you want. 'tired of manual invoicing' returns people who just posted exactly that, across five platforms at once.",
     data: [
       { pip: "🔍", label: "Query match", value: "Semantic + keyword" },
       { pip: "📱", label: "Platforms", value: "TikTok, IG, X, LI, FB" },
@@ -18,7 +18,7 @@ const TABS = [
     id: "trigger",
     label: "See the trigger",
     headline: "Every lead comes with a reason.",
-    body: "Not just a name and a follower count — you see the exact comment, caption, or question that tells you this person is ready to buy. No guesswork.",
+    body: "Not just a name and a follower count, you see the exact comment, caption, or question that tells you this person is ready to buy. No guesswork.",
     data: [
       { pip: "💬", label: "Trigger text", value: "Original post shown" },
       { pip: "🎯", label: "Intent score", value: "AI-rated" },
@@ -29,7 +29,7 @@ const TABS = [
     id: "painpoints",
     label: "Analyze pain points",
     headline: "Know what's actually broken before you reach out.",
-    body: "Every lead's profile is analyzed to surface their real problems — not just keywords. Creata identifies the pain, assigns severity, and suggests a solution angle so your first message lands.",
+    body: "Every lead's profile is analyzed to surface their real problems, not just keywords. Creata identifies the pain, assigns severity, and suggests a solution angle so your first message lands.",
     data: [
       { pip: "🧠", label: "Pain extracted", value: "From bio + posts" },
       { pip: "📋", label: "Severity rating", value: "High / Medium / Low" },
@@ -40,7 +40,7 @@ const TABS = [
     id: "enrich",
     label: "Enrich in one click",
     headline: "One click from lead to outreach.",
-    body: "Pull their email, bio link, and cross-platform handles — automatically. No switching tabs, no copy-paste, no enrichment spreadsheet.",
+    body: "Pull their email, bio link, and cross-platform handles, automatically. No switching tabs, no copy-paste, no enrichment spreadsheet.",
     data: [
       { pip: "📧", label: "Email found", value: "80%+ match rate" },
       { pip: "🔗", label: "Bio links", value: "Extracted" },
@@ -51,7 +51,7 @@ const TABS = [
     id: "topup",
     label: "Top up, don't wait",
     headline: "Run out? Buy more in seconds.",
-    body: "Credits roll over. No reset, no expiry. Top up when you need more — your pipeline keeps going.",
+    body: "Credits roll over. No reset, no expiry. Top up when you need more, your pipeline keeps going.",
     data: [
       { pip: "💳", label: "Minimum top-up", value: "$5 / 2 credits" },
       { pip: "📅", label: "Rollover", value: "Unused credits persist" },
@@ -79,7 +79,7 @@ export default function FeatureTabs() {
         </div>
 
         <div className="lg:flex lg:gap-16">
-          {/* Tab list — sticky on desktop */}
+          {/* Tab list, sticky on desktop */}
           <div className="lg:sticky lg:top-28 lg:self-start flex lg:flex-col gap-2 mb-6 lg:mb-0 lg:w-56 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0">
             {TABS.map((tab) => {
               const isActive = active === tab.id;

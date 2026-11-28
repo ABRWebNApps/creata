@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { isVerified, UNVERIFIED_RESPONSE } from "@/lib/require-verified";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
@@ -21,10 +22,13 @@ export async function POST(request: NextRequest) {
       console.error("Auth error:", userError?.message);
       return NextResponse.json({ error: "Invalid session: " + (userError?.message || "no user") }, { status: 401 });
     }
+    if (!isVerified(user)) {
+      return NextResponse.json(UNVERIFIED_RESPONSE, { status: 403 });
+    }
 
     const creator = await request.json();
 
-    // Build insert payload — conditionally include matched_comment/caption
+    // Build insert payload, conditionally include matched_comment/caption
         // (columns may not exist in older DB schemas until migration runs)
         const insertPayload: Record<string, any> = {
           user_id: user.id,
@@ -58,7 +62,7 @@ export async function POST(request: NextRequest) {
                               .single();
 
                 if (error?.code === '23505') {
-                                  // Build update payload — conditionally include matched_comment/caption
+                                  // Build update payload, conditionally include matched_comment/caption
                                   const updatePayload: Record<string, any> = {
                                     nickname: creator.nickname,
                                     avatar_url: creator.avatar || creator.avatar_url,

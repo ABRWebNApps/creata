@@ -251,7 +251,7 @@ export async function POST(request: NextRequest) {
       }
 
       default:
-        // Acknowledge unhandled events — Paystack expects 200
+        // Acknowledge unhandled events, Paystack expects 200
         return NextResponse.json({ status: "unhandled" });
     }
   } catch (error: any) {
@@ -265,7 +265,7 @@ export async function POST(request: NextRequest) {
 async function resolveUserIdByEmail(email: string): Promise<string | null> {
   if (!email) return null;
 
-  // Query auth.users via admin API — list all and find by email
+  // Query auth.users via admin API, list all and find by email
   try {
     const { data: users } = await supabaseAdmin.auth.admin.listUsers();
     const user = users?.users?.find(

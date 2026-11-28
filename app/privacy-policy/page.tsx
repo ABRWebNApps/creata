@@ -68,7 +68,7 @@ export default function PrivacyPolicyPage() {
           "Create and manage your account",
           "Process your order, administer your plan and handle payment",
           "Provide the search, enrichment and AI-assisted analysis features you request",
-          "Email you about your account, and — only where you have opted in — about products or services we think you might like",
+          "Email you about your account, and, only where you have opted in, about products or services we think you might like",
           "Detect, prevent and investigate fraud, abuse and security incidents",
           "Meet our legal, accounting and regulatory obligations",
         ]}
@@ -169,9 +169,9 @@ export default function PrivacyPolicyPage() {
 
       <PolicyHeading>AI-assisted features</PolicyHeading>
       <p>
-        When you use an AI-assisted feature, we send the text needed for that feature —
+        When you use an AI-assisted feature, we send the text needed for that feature -
         your query, the relevant onboarding context, and the public profile evidence being
-        evaluated — to our AI inference provider so that it can return a result. We do not
+        evaluated, to our AI inference provider so that it can return a result. We do not
         send your password or your payment details. We do not permit our providers to use
         your content to train their general models, and we do not use your content to
         train ours.
@@ -192,12 +192,12 @@ export default function PrivacyPolicyPage() {
       </p>
       <PolicyList
         items={[
-          "Account data — for as long as your account is open, then deleted or anonymised within 30 days of account closure",
-          "Search history, saved leads and notes — for as long as your account is open, or until you delete them",
-          "Consent records — for as long as we need to demonstrate we had a lawful basis, and for the limitation period for claims",
-          "Payment, invoice and tax records — for the period required by Nigerian accounting and tax law (currently 6 years)",
-          "Security and access logs — up to 12 months",
-          "Backups — rotated on a rolling cycle of no more than 35 days",
+          "Account data, for as long as your account is open, then deleted or anonymised within 30 days of account closure",
+          "Search history, saved leads and notes, for as long as your account is open, or until you delete them",
+          "Consent records, for as long as we need to demonstrate we had a lawful basis, and for the limitation period for claims",
+          "Payment, invoice and tax records, for the period required by Nigerian accounting and tax law (currently 6 years)",
+          "Security and access logs, up to 12 months",
+          "Backups, rotated on a rolling cycle of no more than 35 days",
         ]}
       />
       <p>
@@ -272,7 +272,7 @@ export default function PrivacyPolicyPage() {
         as required by the NDPA.
       </p>
 
-      <PolicyHeading>Additional information — what are your data protection rights?</PolicyHeading>
+      <PolicyHeading>Additional information, what are your data protection rights?</PolicyHeading>
       <p>
         {COMPANY_NAME} would like to make sure you are fully aware of all your data
         protection rights. Every user is entitled to the following:
@@ -280,37 +280,37 @@ export default function PrivacyPolicyPage() {
       <PolicyList
         items={[
           <>
-            <strong>The right to access</strong> — You have the right to request from{" "}
+            <strong>The right to access</strong>, You have the right to request from{" "}
             {COMPANY_NAME} copies of your personal data. You can download most of it
             yourself from your account.
           </>,
           <>
-            <strong>The right to rectification</strong> — You have the right to request
+            <strong>The right to rectification</strong>, You have the right to request
             that {COMPANY_NAME} correct any information you believe is incorrect. You also
             have the right to request {COMPANY_NAME} complete information you believe is
             incomplete.
           </>,
           <>
-            <strong>The right to erasure</strong> — You have the right to request that{" "}
+            <strong>The right to erasure</strong>, You have the right to request that{" "}
             {COMPANY_NAME} erase your personal data, under certain conditions.
           </>,
           <>
-            <strong>The right to restrict processing</strong> — You have the right to
+            <strong>The right to restrict processing</strong>, You have the right to
             request that {COMPANY_NAME} restrict the processing of your personal data,
             under certain conditions.
           </>,
           <>
-            <strong>The right to object to processing</strong> — You have the right to
+            <strong>The right to object to processing</strong>, You have the right to
             object to {COMPANY_NAME} processing your personal data, under certain
             conditions.
           </>,
           <>
-            <strong>The right to data portability</strong> — You have the right to request
+            <strong>The right to data portability</strong>, You have the right to request
             that {COMPANY_NAME} transfer the data that we have collected to another
             organisation, or directly to you, under certain conditions.
           </>,
           <>
-            <strong>The right to withdraw consent</strong> — Where we rely on your consent,
+            <strong>The right to withdraw consent</strong>, Where we rely on your consent,
             you can withdraw it at any time. This does not affect processing carried out
             before you withdrew it.
           </>,
@@ -335,10 +335,10 @@ export default function PrivacyPolicyPage() {
       <PolicyHeading>Lawful basis for processing</PolicyHeading>
       <PolicyList
         items={[
-          "Performance of a contract — creating your account, delivering the service you asked for, and billing you for it",
-          "Consent — optional cookies, analytics, and marketing emails. You can withdraw it at any time",
-          "Legitimate interests — securing the service, preventing abuse and fraud, and improving our product, balanced against your rights",
-          "Legal obligation — keeping the tax, accounting and other records we are required to keep",
+          "Performance of a contract, creating your account, delivering the service you asked for, and billing you for it",
+          "Consent, optional cookies, analytics, and marketing emails. You can withdraw it at any time",
+          "Legitimate interests, securing the service, preventing abuse and fraud, and improving our product, balanced against your rights",
+          "Legal obligation, keeping the tax, accounting and other records we are required to keep",
         ]}
       />
 

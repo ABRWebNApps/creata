@@ -9,6 +9,7 @@ import { useSubscription, PLAN_CONFIGS } from "@/lib/subscription-context"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetClose } from "@/components/ui/sheet"
 import { Separator } from "@/components/ui/separator"
+import ThemeToggle from "@/components/ThemeToggle"
 
 const navLinks = [
   { href: "/leads", label: "My Leads", icon: Bookmark },
@@ -31,7 +32,7 @@ export default function Nav() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between" suppressHydrationWarning>
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center shadow-sm shadow-blue-600/20 transition-transform group-hover:scale-105 group-hover:shadow-md">
+          <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center shadow-sm shadow-blue-600/20 transition-transform group-hover:scale-105 group-hover:shadow-md" suppressHydrationWarning>
             <Sparkles className="w-4 h-4 text-white" />
           </div>
           <span className="text-lg font-semibold tracking-tight text-foreground">
@@ -126,6 +127,8 @@ export default function Nav() {
             </>
           )}
         </nav>
+
+        <ThemeToggle />
 
         {/* Mobile Hamburger */}
         <div className="flex md:hidden items-center gap-2" suppressHydrationWarning>
