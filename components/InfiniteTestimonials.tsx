@@ -55,6 +55,10 @@ const testimonials = [
   },
 ];
 
+// Each marquee row gets its own quotes so no testimonial appears twice on screen.
+const rowOne = testimonials.slice(0, 6);
+const rowTwo = testimonials.slice(6);
+
 function TestimonialCard({ t }: { t: typeof testimonials[0] }) {
   return (
     <div className="inline-flex flex-col w-[340px] sm:w-[380px] mx-3 bg-white rounded-2xl border border-gray-100 p-6 shadow-sm hover:shadow-md transition-shadow flex-shrink-0">
@@ -93,7 +97,7 @@ export default function InfiniteTestimonials() {
       <div className="relative mb-6 overflow-hidden w-full mask-edges">
         <div className="marquee-left-track">
           <div className="marquee-left-content">
-            {[...testimonials, ...testimonials].map((t, i) => (
+            {[...rowOne, ...rowOne].map((t, i) => (
               <TestimonialCard key={`r1-${i}`} t={t} />
             ))}
           </div>
@@ -104,7 +108,7 @@ export default function InfiniteTestimonials() {
       <div className="relative overflow-hidden w-full mask-edges">
         <div className="marquee-right-track">
           <div className="marquee-right-content">
-            {[...testimonials, ...testimonials].map((t, i) => (
+            {[...rowTwo, ...rowTwo].map((t, i) => (
               <TestimonialCard key={`r2-${i}`} t={t} />
             ))}
           </div>
