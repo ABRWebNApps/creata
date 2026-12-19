@@ -43,11 +43,12 @@ export default function AccountPage() {
   const currentPlan = subscription ? PLAN_CONFIGS[subscription.plan] : PLAN_CONFIGS.free;
   const isPaid = subscription?.plan !== "free";
 
-  const usedCredits = subscription && currentPlan
+  const isFree = subscription?.plan === "free";
+  const usedCredits = !isFree && subscription && currentPlan
     ? currentPlan.creditsOnSubscribe - subscription.creditsRemaining
     : 0;
   const totalCredits = currentPlan?.creditsOnSubscribe ?? 1;
-  const creditPercent = Math.round(((totalCredits - usedCredits) / totalCredits) * 100);
+  const creditPercent = isFree ? (subscription?.creditsRemaining ? 100 : 0) : Math.round(((totalCredits - usedCredits) / totalCredits) * 100);
 
   // Fetch subscriptions & payments
   useEffect(() => {
@@ -166,7 +167,7 @@ export default function AccountPage() {
                 <div className="mb-4">
                   <div className="flex items-center justify-between text-sm mb-2">
                     <span className="font-medium">Credits remaining</span>
-                    <span className="text-gray-500">{subscription?.creditsRemaining ?? 0} / {totalCredits}</span>
+                    <span className="text-gray-500">{isFree ? (subscription?.creditsRemaining ?? 0) + " available" : (subscription?.creditsRemaining ?? 0) + " / " + totalCredits}</span>
                   </div>
                   <div className="w-full h-2.5 bg-gray-200 rounded-full overflow-hidden">
                     <div
@@ -197,7 +198,7 @@ export default function AccountPage() {
 
               <div className="flex items-center gap-2 text-sm text-gray-500">
                 <Activity className="w-4 h-4" />
-                <span>Used {usedCredits} of {totalCredits} credits this period</span>
+                <span>{isFree ? "One free search credit is added each month. Unused credits carry over." : "Used " + usedCredits + " of " + totalCredits + " credits this period"}</span>
               </div>
             </div>
           </section>
@@ -380,7 +381,7 @@ export default function AccountPage() {
           </section>
 
           {/* ── Upgrade / Manage ── */}
-          <section className="rounded-2xl border border-gray-100 p-6 sm:p-8 bg-gradient-to-br from-gray-50 to-white shadow-sm">
+          <section className="rounded-2xl border border-gray-100 p-6 sm:p-8 bg-gradient-to-br from-gray-50 to-white shadow-sm dark:from-gray-900 dark:to-gray-900 dark:border-white/10">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div className="flex items-start gap-3">
                 <div className="w-10 h-10 bg-black rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5">

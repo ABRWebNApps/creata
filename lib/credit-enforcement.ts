@@ -57,7 +57,13 @@ export async function checkAndDeductCredits(
     };
   }
 
-  const remaining = data.credits_remaining ?? 0;
+  let remaining = data.credits_remaining ?? 0;
+  if (data.plan === "free") {
+    const { data: refreshedCredits, error: refreshError } = await adminClient.rpc("refresh_monthly_free_credit", {
+      p_user_id: userId,
+    });
+    if (!refreshError && typeof refreshedCredits === "number") remaining = refreshedCredits;
+  }
   if (remaining < cost) {
     return {
       allowed: false,

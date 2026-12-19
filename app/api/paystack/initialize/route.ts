@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { PLAN_PRICING } from "@/lib/paystack";
 import type { PlanId } from "@/lib/paystack";
+import { getPublicClientIp, lookupSignupGeo } from "@/lib/geo";
 
 /**
  * POST /api/paystack/initialize
@@ -9,11 +10,11 @@ import type { PlanId } from "@/lib/paystack";
  */
 export async function POST(request: NextRequest) {
   try {
-    const { email, plan: planId, amount, currency } = await request.json();
+    const { email, plan: planId } = await request.json();
 
-    if (!email || !planId || !amount) {
+    if (!email || !planId) {
       return NextResponse.json(
-        { error: "Missing required fields: email, plan, amount" },
+        { error: "Missing required fields: email, plan" },
         { status: 400 }
       );
     }
@@ -27,8 +28,8 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const useCurrency = currency || "USD";
-    const amountInMajor = useCurrency === "NGN" ? pricing.ngn : amount;
+    const useCurrency = (await lookupSignupGeo(getPublicClientIp(request.headers))).currency;
+    const amountInMajor = useCurrency === "NGN" ? pricing.ngn : pricing.usd;
     const amountInKobo = useCurrency === "NGN"
       ? pricing.ngn * 100
       : Math.round(amountInMajor * 100);

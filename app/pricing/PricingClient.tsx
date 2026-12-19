@@ -14,7 +14,7 @@ import type { Plan } from "@/lib/subscription-context";
 
 function PricingContent() {
   const { user, loading: authLoading } = useAuth();
-  const { subscription, refreshSubscription, preferredCurrency, setPreferredCurrency } = useSubscription();
+  const { subscription, refreshSubscription, preferredCurrency, currencyLoading } = useSubscription();
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -22,7 +22,9 @@ function PricingContent() {
   const [verifiedPlan, setVerifiedPlan] = useState<string | null>(null);
   const [subscribeLoading, setSubscribeLoading] = useState<Plan | null>(null);
 
+
   // ── Handle Paystack redirect (reference in URL) ──────────────────────────
+
   useEffect(() => {
     const reference = searchParams.get("reference");
     if (!reference) return;
@@ -88,7 +90,6 @@ function PricingContent() {
           body: JSON.stringify({
             email: user.email,
             plan: planId,
-            currency: preferredCurrency,
           }),
         });
 
@@ -110,11 +111,11 @@ function PricingContent() {
         setSubscribeLoading(null);
       }
     },
-    [user, router, preferredCurrency]
+    [user, router]
   );
 
   // ── Loading state ────────────────────────────────────────────────────────
-  if (authLoading) {
+  if (authLoading || currencyLoading) {
     return (
       <div className="min-h-screen bg-white flex items-center justify-center">
         <div className="inline-block animate-spin rounded-full h-10 w-10 border-2 border-gray-300 border-t-black" />
@@ -126,7 +127,7 @@ function PricingContent() {
 
   // ── Feature icon mapping ─────────────────────────────────────────────────
   const featureIcons: Record<string, React.ReactNode> = {
-    "one free credit": <Search className="w-4 h-4 text-blue-600 flex-shrink-0" />,
+    "one free search credit per month": <Search className="w-4 h-4 text-blue-600 flex-shrink-0" />,
     "15 search credits": <Zap className="w-4 h-4 text-blue-600 flex-shrink-0" />,
     "35 search credits": <Zap className="w-4 h-4 text-blue-600 flex-shrink-0" />,
     "50 search credits": <Zap className="w-4 h-4 text-blue-600 flex-shrink-0" />,
@@ -149,7 +150,7 @@ function PricingContent() {
     {
       id: "free" as Plan,
       emoji: "🎁", name: "Free",
-      tagline: "Get a taste, one free credit",
+      tagline: "One free search credit every month",
       price: 0, creditsOnSubscribe: 1, maxLeadsPerSearch: 20,
       features: PLAN_CONFIGS.free.features,
       cta: currentPlan === "free" ? "Current plan" : "Get started",
@@ -161,7 +162,6 @@ function PricingContent() {
       price: PLAN_CONFIGS.basic.priceUsd, creditsOnSubscribe: 15, maxLeadsPerSearch: 20,
       features: PLAN_CONFIGS.basic.features,
       cta: currentPlan === "basic" ? "Current plan" : "Subscribe",
-      popular: true,
     },
     {
       id: "pro" as Plan,
@@ -170,6 +170,7 @@ function PricingContent() {
       price: PLAN_CONFIGS.pro.priceUsd, creditsOnSubscribe: 35, maxLeadsPerSearch: 30,
       features: PLAN_CONFIGS.pro.features,
       cta: currentPlan === "pro" ? "Current plan" : "Subscribe",
+      recommended: true,
     },
     {
       id: "premium" as Plan,
@@ -216,32 +217,8 @@ function PricingContent() {
           </p>
 
           {/* ── Currency Toggle ── */}
-          <div className="inline-flex items-center gap-3 bg-gray-100 rounded-2xl p-1.5 shadow-sm">
-            <button
-              onClick={() => setPreferredCurrency("NGN")}
-              className={`px-5 py-2.5 rounded-xl text-sm font-semibold transition-all ${
-                preferredCurrency === "NGN"
-                  ? "bg-white text-black shadow-sm"
-                  : "text-gray-500 hover:text-gray-700"
-              }`}
-            >
-              ₦ NGN
-            </button>
-            <button
-              onClick={() => setPreferredCurrency("USD")}
-              className={`px-5 py-2.5 rounded-xl text-sm font-semibold transition-all ${
-                preferredCurrency === "USD"
-                  ? "bg-white text-black shadow-sm"
-                  : "text-gray-500 hover:text-gray-700"
-              }`}
-            >
-              $ USD
-            </button>
-          </div>
-          <p className="text-xs text-gray-400 mt-2">
-            {preferredCurrency === "NGN"
-              ? "Pay in Naira, recurring subscription via Paystack"
-              : "Pay in Dollars, one-time with auto-renewal tracking"}
+          <p className="text-sm text-gray-500 mt-4 mb-6">
+            Prices follow your IP location: NGN in Nigeria, USD elsewhere.
           </p>
         </div>
       </section>
@@ -262,16 +239,16 @@ function PricingContent() {
                 className={`relative flex flex-col rounded-2xl border transition-all duration-300 ${
                   isCurrent
                     ? "border-blue-400 ring-2 ring-blue-400/30 bg-blue-50/50"
-                    : plan.popular
-                    ? "border-gray-300 bg-white hover:border-gray-400 hover:shadow-lg"
+                    : plan.recommended
+                    ? "z-10 border-blue-500 ring-2 ring-blue-500/25 bg-blue-50 shadow-xl md:scale-[1.03] dark:border-blue-400 dark:bg-slate-900 dark:ring-blue-400/30"
                     : "border-gray-200 bg-white hover:border-gray-300 hover:shadow-md"
                 }`}
               >
-                {plan.popular && !isCurrent && (
+                {plan.recommended && !isCurrent && (
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-10">
                     <span className="inline-flex items-center gap-1 px-3 py-1 bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-semibold rounded-full shadow-md">
                       <Zap className="w-3 h-3" />
-                      Most popular
+                      Best value
                     </span>
                   </div>
                 )}
@@ -304,20 +281,13 @@ function PricingContent() {
                         <span className="text-sm text-gray-400">/mo</span>
                       </div>
                     )}
-                    {plan.price > 0 && (
-                      <p className="text-xs text-gray-400 mt-1">
-                        {preferredCurrency === "NGN"
-                          ? `~$${config.priceUsd}/mo USD`
-                          : `~₦${config.priceNgn.toLocaleString()}/mo NGN`}
-                      </p>
-                    )}
                   </div>
 
                   {/* Credits count */}
                   <div className="flex items-center gap-2 mb-6 py-3 px-4 bg-gray-50 rounded-xl">
                     <Zap className="w-4 h-4 text-gray-500" />
                     <span className="text-sm font-semibold text-gray-700">
-                      {plan.creditsOnSubscribe} credits / month
+                      {plan.creditsOnSubscribe === 1 ? "1 search credit / month" : plan.creditsOnSubscribe + " search credits / month"}
                     </span>
                   </div>
 
@@ -362,7 +332,7 @@ function PricingContent() {
                         </span>
                       ) : (
                         <>
-                          Subscribe, {displayPrice}/mo
+                          {plan.recommended ? "Choose Pro, " : "Subscribe, "}{displayPrice}/mo
                           <Wallet className="w-4 h-4 inline ml-1.5 -mt-0.5" />
                         </>
                       )}

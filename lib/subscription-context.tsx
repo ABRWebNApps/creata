@@ -59,12 +59,13 @@ export const PLAN_CONFIGS: Record<Plan, PlanConfig> = Object.fromEntries(
 type SubscriptionContextType = {
   subscription: UserSubscription | null;
   loading: boolean;
+  preferredCurrency: "NGN" | "USD";
+  currencyLoading: boolean;
   refreshSubscription: () => Promise<void>;
   canSearch: () => boolean;
   consumeCredit: () => Promise<boolean>;
   hasFeature: (feature: string) => boolean;
-  preferredCurrency: "NGN" | "USD";
-  setPreferredCurrency: (c: "NGN" | "USD") => void;
+
 };
 
 const SubscriptionContext = createContext<SubscriptionContextType | undefined>(
@@ -78,7 +79,6 @@ const LS_KEYS = {
   creditsRemaining: "creata_credits_remaining",
   totalPurchased: "creata_total_purchased",
   subscriptionEnd: "creata_subscription_end",
-  currency: "creata_currency",
 } as const;
 
 function loadLocalSubscription(): UserSubscription | null {
@@ -136,36 +136,33 @@ export function SubscriptionProvider({
 }: {
   children: React.ReactNode;
 }) {
-  const { user } = useAuth();
+  const { user, session } = useAuth();
   const [subscription, setSubscription] = useState<UserSubscription | null>(null);
   const [loading, setLoading] = useState(true);
-  const [preferredCurrency, setPreferredCurrency] = useState<"NGN" | "USD">(() => {
-    try {
-      const saved = localStorage.getItem(LS_KEYS.currency) as "NGN" | "USD" | null;
-      return saved === "NGN" || saved === "USD" ? saved : "NGN";
-    } catch {
-      return "NGN";
-    }
-  });
-
-  // Persist currency preference
-  const setCurrencyPref = useCallback((c: "NGN" | "USD") => {
-    setPreferredCurrency(c);
-    try { localStorage.setItem(LS_KEYS.currency, c); } catch {}
-  }, []);
+  const [preferredCurrency, setPreferredCurrency] = useState<"NGN" | "USD">("USD");
+  const [currencyLoading, setCurrencyLoading] = useState(true);
 
   useEffect(() => {
-    const syncSignupCurrency = (event: Event) => {
-      const currency = (event as CustomEvent).detail;
-      if (currency !== "NGN" && currency !== "USD") return;
-      try { if (localStorage.getItem(LS_KEYS.currency)) return; } catch { return; }
-      setPreferredCurrency(currency);
-      try { localStorage.setItem(LS_KEYS.currency, currency); } catch { /* storage may be unavailable */ }
-    };
-    window.addEventListener("creata:signup-currency", syncSignupCurrency);
-    return () => window.removeEventListener("creata:signup-currency", syncSignupCurrency);
-  }, []);
+    let cancelled = false;
+    fetch("/api/geo/currency", { cache: "no-store" })
+      .then(async (response) => {
+        if (!response.ok) throw new Error("Could not determine visitor currency");
+        return response.json();
+      })
+      .then((geo: { currency?: string }) => {
+        if (!cancelled) setPreferredCurrency(geo.currency === "NGN" ? "NGN" : "USD");
+      })
+      .catch(() => {
+        if (!cancelled) setPreferredCurrency("USD");
+      })
+      .finally(() => {
+        if (!cancelled) setCurrencyLoading(false);
+      });
 
+    return () => {
+      cancelled = true;
+    };
+  }, []);
   const loadSubscription = useCallback(async (showLoading = false) => {
     if (showLoading) setLoading(true);
 
@@ -206,15 +203,25 @@ export function SubscriptionProvider({
       }
 
       if (data) {
-        // Use the locked signup currency unless the user has explicitly chosen a display preference.
-        try {
-          if (!localStorage.getItem(LS_KEYS.currency) && (data.currency === "NGN" || data.currency === "USD")) setPreferredCurrency(data.currency);
-        } catch { /* currency display falls back to the current preference */ }
         // Map legacy "agency" plan to "premium"
         const rawPlan = data.plan ?? "free";
         const plan: Plan = rawPlan === "agency" ? "premium" : (rawPlan as Plan);
         const config = PLAN_CONFIGS[plan] ?? PLAN_CONFIGS.free;
         const totalPurchased = data.total_purchased ?? (plan === "free" ? 0 : config.creditsOnSubscribe);
+        let creditsRemaining = data.credits_remaining ?? config.creditsOnSubscribe;
+        if (plan === "free" && session?.access_token) {
+          try {
+            const creditRefresh = await fetch("/api/account/credits/refresh", {
+              method: "POST",
+              cache: "no-store",
+              headers: { Authorization: "Bearer " + session.access_token },
+            });
+            if (creditRefresh.ok) {
+              const refreshed = await creditRefresh.json();
+              if (Number.isFinite(refreshed.credits_remaining)) creditsRemaining = refreshed.credits_remaining;
+            }
+          } catch { /* keep the stored balance if monthly refresh is unavailable */ }
+        }
 
         // Fetch active subscription for currency info
         let subCurrency: "NGN" | "USD" | undefined;
@@ -236,7 +243,7 @@ export function SubscriptionProvider({
 
         const sub: UserSubscription = {
           plan,
-          creditsRemaining: data.credits_remaining ?? config.creditsOnSubscribe,
+          creditsRemaining,
           totalPurchased,
           subscriptionEnd: data.subscription_end ?? null,
           email: user.email ?? null,
@@ -268,7 +275,7 @@ export function SubscriptionProvider({
     }
 
     setLoading(false);
-  }, [user]);
+  }, [user, session?.access_token]);
 
   // Initial mount, show loading indicator
   useEffect(() => {
@@ -289,6 +296,29 @@ export function SubscriptionProvider({
   const refreshSubscription = useCallback(async () => {
     await loadSubscription();
   }, [loadSubscription]);
+
+  useEffect(() => {
+    if (!user || subscription?.plan !== "free") return;
+
+    let active = true;
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const scheduleRefresh = () => {
+      if (!active) return;
+      const now = new Date();
+      const nextMonth = Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1);
+      const delay = Math.max(1000, nextMonth - now.getTime() + 1000);
+      timer = setTimeout(async () => {
+        await loadSubscription();
+        scheduleRefresh();
+      }, delay);
+    };
+
+    scheduleRefresh();
+    return () => {
+      active = false;
+      if (timer) clearTimeout(timer);
+    };
+  }, [user?.id, subscription?.plan, loadSubscription]);
 
   const canSearch = useCallback(() => {
     if (!subscription) return false;
@@ -357,12 +387,13 @@ export function SubscriptionProvider({
       value={{
         subscription,
         loading,
+        preferredCurrency,
+        currencyLoading,
         refreshSubscription,
         canSearch,
         consumeCredit,
         hasFeature,
-        preferredCurrency,
-        setPreferredCurrency: setCurrencyPref,
+
       }}
     >
       {children}

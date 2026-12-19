@@ -58,8 +58,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try {
       const response = await fetch("/api/account/geo", { method: "POST", headers: { Authorization: `Bearer ${accessToken}` } });
       if (!response.ok) return;
-      const result = await response.json();
-      if (result.currency === "NGN" || result.currency === "USD") window.dispatchEvent(new CustomEvent("creata:signup-currency", { detail: result.currency }));
+
     } catch (error) { console.error("Signup currency could not be synchronized", error); }
   };
 

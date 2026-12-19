@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase";
 import { PLAN_PRICING, ensurePaystackPlan, paystackApi } from "@/lib/paystack";
 import type { PlanId } from "@/lib/paystack";
+import { getPublicClientIp, lookupSignupGeo } from "@/lib/geo";
 
 /**
  * POST /api/paystack/initialize-subscription
@@ -11,11 +12,11 @@ import type { PlanId } from "@/lib/paystack";
  */
 export async function POST(request: NextRequest) {
   try {
-    const { email, plan: planId, currency } = await request.json();
+    const { email, plan: planId } = await request.json();
 
-    if (!email || !planId || !currency) {
+    if (!email || !planId) {
       return NextResponse.json(
-        { error: "Missing required fields: email, plan, currency" },
+        { error: "Missing required fields: email, plan" },
         { status: 400 }
       );
     }
@@ -24,6 +25,8 @@ export async function POST(request: NextRequest) {
     if (!pricing || pricing.usd === 0) {
       return NextResponse.json({ error: `Invalid plan: ${planId}` }, { status: 400 });
     }
+
+    const currency = (await lookupSignupGeo(getPublicClientIp(request.headers))).currency;
 
     if (currency !== "NGN" && currency !== "USD") {
       return NextResponse.json({ error: "Currency must be NGN or USD" }, { status: 400 });

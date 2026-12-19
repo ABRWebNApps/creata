@@ -33,7 +33,7 @@ export const PLAN_PRICING: Record<PlanId, PlanPricing> = {
   free: {
     id: "free", name: "Free", usd: 0, ngn: 0,
     creditsOnSubscribe: 1, maxLeadsPerSearch: 20, canEnrich: false,
-    features: ["one free credit", "save & export leads", "leads outreach"],
+    features: ["one free search credit per month", "save & export leads", "leads outreach"],
     emoji: "🎁",
   },
   basic: {
