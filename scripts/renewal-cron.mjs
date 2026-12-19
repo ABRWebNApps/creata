@@ -25,27 +25,44 @@ async function main() {
 
   const now = new Date();
   const todayStr = now.toISOString().split("T")[0];
+  const currentUtcMonth = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)).toISOString().slice(0, 10);
+
+  // subscriptions has no email column and no FK to auth.users, so resolve via admin API
+  const emailCache = new Map();
+  async function emailFor(userId) {
+    if (!userId) return "(unknown user)";
+    if (emailCache.has(userId)) return emailCache.get(userId);
+    let email = userId;
+    try {
+      const { data } = await supabase.auth.admin.getUserById(userId);
+      if (data?.user?.email) email = data.user.email;
+    } catch {}
+    emailCache.set(userId, email);
+    return email;
+  }
 
   // ── 1. USD subscriptions nearing renewal ─────────────────────
-  const { data: usdDueSoon } = await supabase
+  const { data: usdDueSoon, error: dueSoonErr } = await supabase
     .from("subscriptions")
-    .select("*, auth_users:user_id(email)")
+    .select("*")
     .eq("currency", "USD")
     .eq("status", "active")
     .lte("next_due_date", new Date(now.getTime() + 8 * 86400000).toISOString())
     .gte("next_due_date", now.toISOString());
+  if (dueSoonErr) { console.error("Query failed (usdDueSoon):", dueSoonErr.message); process.exitCode = 1; }
 
   if (usdDueSoon && usdDueSoon.length > 0) {
     for (const sub of usdDueSoon) {
       const dueDate = new Date(sub.next_due_date);
       const daysUntil = Math.ceil((dueDate.getTime() - now.getTime()) / 86400000);
+      const email = await emailFor(sub.user_id);
 
       if (daysUntil === 7) {
-        console.log(`REMINDER: ${sub.email} — ${sub.plan} (USD) due in 7 days`);
+        console.log(`REMINDER: ${email} — ${sub.plan} (USD) due in 7 days`);
         // Log activity so admin sees it
         await supabase.from("activity_logs").insert({
           user_id: sub.user_id,
-          email: sub.email,
+          email,
           action: "admin_action",
           details: {
             event: "renewal_reminder_7d",
@@ -55,10 +72,10 @@ async function main() {
           },
         });
       } else if (daysUntil === 1) {
-        console.log(`URGENT: ${sub.email} — ${sub.plan} (USD) due tomorrow`);
+        console.log(`URGENT: ${email} — ${sub.plan} (USD) due tomorrow`);
         await supabase.from("activity_logs").insert({
           user_id: sub.user_id,
-          email: sub.email,
+          email,
           action: "admin_action",
           details: {
             event: "renewal_reminder_1d",
@@ -72,16 +89,18 @@ async function main() {
   }
 
   // ── 2. USD subscriptions past due → expire ──────────────────
-  const { data: usdOverdue } = await supabase
+  const { data: usdOverdue, error: usdOverdueErr } = await supabase
     .from("subscriptions")
     .select("*")
     .eq("currency", "USD")
     .eq("status", "active")
     .lt("next_due_date", now.toISOString());
+  if (usdOverdueErr) { console.error("Query failed (usdOverdue):", usdOverdueErr.message); process.exitCode = 1; }
 
   if (usdOverdue && usdOverdue.length > 0) {
     for (const sub of usdOverdue) {
-      console.log(`EXPIRING: ${sub.email} — ${sub.plan} (USD) — overdue`);
+      const email = await emailFor(sub.user_id);
+      console.log(`EXPIRING: ${email} — ${sub.plan} (USD) — overdue`);
 
       await supabase
         .from("subscriptions")
@@ -106,6 +125,7 @@ async function main() {
           .update({
             plan: "free",
             credits_remaining: 1,
+            free_credit_month: currentUtcMonth,
             subscription_end: null,
             updated_at: now.toISOString(),
           })
@@ -177,7 +197,7 @@ async function main() {
       if (!otherActive || otherActive.length === 0) {
         await supabase
           .from("user_plans")
-          .update({ plan: "free", credits_remaining: 1, subscription_end: null, updated_at: now.toISOString() })
+          .update({ plan: "free", credits_remaining: 1, free_credit_month: currentUtcMonth, subscription_end: null, updated_at: now.toISOString() })
           .eq("user_id", sub.user_id);
       }
     }
